@@ -1,0 +1,10 @@
+anthropic.claude-code
+azganoth.pixel-icons
+vnva.matcha-theme
+wai-lin.vscode-spacefn
+tamasfe.even-better-toml
+repreng.csv
+ms-vscode-remote.remote-ssh
+ms-vscode-remote.remote-containers
+ms-azuretools.vscode-containers
+geequlim.godot-tools

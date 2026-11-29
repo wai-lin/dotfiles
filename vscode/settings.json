@@ -1,0 +1,75 @@
+{
+  // ==============================
+  // Editor + workbench
+  // ==============================
+  "editor.tabSize": 3,
+  "editor.fontSize": 14,
+  "editor.fontFamily": "'Monaspace Neon', 'Dank Mono', Menlo, Monaco, 'Symbols Nerd Font', 'Courier New', monospace",
+  "editor.fontLigatures": "'calt', 'ss01', 'ss02', 'ss03', 'ss04', 'ss05', 'ss06', 'ss07', 'ss08', 'ss09', 'ss10', 'liga'",
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": false,
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.stickyScroll.enabled": false,
+  "terminal.integrated.enableImages": true,
+  "explorer.compactFolders": false,
+  "diffEditor.renderSideBySide": false,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "js/ts.updateImportsOnFileMove.enabled": "never",
+  "security.promptForLocalFileProtocolHandling": false,
+  "workbench.colorTheme": "Matcha Koicha",
+  "workbench.iconTheme": "pixel-icons",
+  "workbench.panel.showLabels": false,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.layoutControl.enabled": false,
+  "workbench.navigationControl.enabled": false,
+  "workbench.browser.showInTitleBar": true,
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.preview.editor"
+  },
+  "chat.fontFamily": "\"JetBrains Maple Mono\"",
+  "chat.fontSize": 14,
+  "chat.editor.fontFamily": "\"JetBrains Maple Mono\"",
+  "chat.editor.fontSize": 14,
+  "[jsonc]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+
+  // ==============================
+  // Claude Code
+  // ==============================
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.hideOnboarding": true,
+
+  // ==============================
+  // Remote: OrbStack "dev" machine (ssh host: dev@orb)
+  // Language extensions live on the remote side, not on the Mac.
+  // ==============================
+  "remote.SSH.defaultExtensions": [
+    "anthropic.claude-code",
+    "bradlc.vscode-tailwindcss",
+    "dbaeumer.vscode-eslint",
+    "oxc.oxc-vscode",
+    "vue.volar",
+    "svelte.svelte-vscode",
+    "vitest.explorer",
+    "sumneko.lua",
+    "golang.go",
+    "rust-lang.rust-analyzer",
+    "ms-python.python",
+    "bmewburn.vscode-intelephense-client",
+    "laravel.vscode-laravel",
+    "github.vscode-github-actions",
+    "pushqrdx.inline-html"
+  ],
+  "json.schemaDownload.trustedDomains": {
+    "https://anthropic.com": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://json-schema.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://schemastore.azurewebsites.net/": true,
+    "https://spec.openapis.org/": true,
+    "https://www.schemastore.org/": true
+  }
+}
