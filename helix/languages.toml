@@ -1,0 +1,51 @@
+[[language]]
+name = "cpp"
+scope = "source.cpp"
+file-types = ["cpp", "cc", "cxx", "hpp", "hh"]
+auto-format = true
+formatter = { command = "clang-format", args = ["--style=file"] }
+
+[[language]]
+name = "c"
+scope = "source.c"
+file-types = ["c", "h"]
+auto-format = true
+formatter = { command = "clang-format", args = ["--style=file"] }
+
+[[language]]
+name = "lua"
+scope = "source.lua"
+file-types = ["lua"]
+auto-format = true
+
+[[language]]
+name = "gleam"
+scope = "source.gleam"
+file-types = ["gleam"]
+formatter = { command = "gleam", args = ["format"] }
+auto-format = true
+
+[[language]]
+name = "php"
+scope = "source.php"
+file-types = ["php"]
+language-servers = ["intelephense", "tailwindcss-ls", "vscode-html-language-server"]
+auto-format = false
+
+# LSP Configurations
+[[language-server.vscode-json-language-server.config.json.schemas]]
+fileMatch = ["tsconfig.json", "tsconfig.*.json"]
+url = "https://json.schemastore.org/tsconfig.json"
+
+[[language-server.vscode-json-language-server.config.json.schemas]]
+fileMatch = ["package.json"]
+url = "https://json.schemastore.org/package.json"
+
+[language-server.tailwindcss-ls]
+command = "tailwindcss-language-server"
+args = ["--stdin"]
+config = { userLanguages = { gleam="html", heex = "html", "source.rust" = "html", templ = "html" } }
+
+[language-server.typescript-language-server]
+command = "tsc"
+args = ["--lsp", "--stdio"]

@@ -1,0 +1,36 @@
+theme = "transparent"
+
+[editor]
+line-number = "relative"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.file-picker]
+hidden = false
+
+[keys.normal]
+Cmd-s = ":write"
+C-g = [":new", ":insert-output lazygit", ":buffer-close!", ":redraw"]
+
+[keys.normal.space]
+x = ":buffer-close"
+e = [
+	':sh rm -f /tmp/unique-file',
+	':insert-output yazi %{buffer_name} --chooser-file=/tmp/unique-file',
+	':insert-output echo "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+	':open %sh{cat /tmp/unique-file}',
+	':redraw',
+]
+
+[keys.normal.f]
+m = ":format"
+
+[keys.insert]
+"C-space" = "completion"
+
+[keys.insert.j]
+j = "normal_mode"
+
