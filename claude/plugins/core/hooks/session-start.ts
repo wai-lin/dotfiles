@@ -2,6 +2,7 @@
 // SessionStart: add the tool-batching rule and the list of reusable scripts to context.
 import { readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
+import { lessonFile, projectKey, readLessons } from "../scripts/lib/lessons.ts";
 
 const root = realpathSync(process.env.CLAUDE_PLUGIN_ROOT ?? join(import.meta.dir, ".."));
 const dir = join(root, "scripts"); // ~/dotfiles/claude/plugins/core/scripts
@@ -18,6 +19,17 @@ try {
       return `- ${f}${usage ? ` — ${usage}` : ""}`;
     });
 } catch {}
+
+let cwd = process.cwd();
+try {
+  cwd = JSON.parse(await Bun.stdin.text()).cwd ?? cwd;
+} catch {}
+const MAX = 40; // newest lessons per scope, to keep context small
+const section = (title: string, lessons: string[]) =>
+  lessons.length ? `\n${title}:\n${lessons.slice(-MAX).map((l) => `- ${l}`).join("\n")}` : "";
+const lessons =
+  section("All projects", readLessons(lessonFile("global", cwd))) +
+  section(`This project (${projectKey(cwd)})`, readLessons(lessonFile("project", cwd)));
 
 const context = `## Tool-call batching
 Fewer round trips: don't make one call, read it, think, then make the next when the next step doesn't depend on judging the result.
@@ -40,6 +52,9 @@ When the LSP tool is available and a language server covers the file, use it for
 - Implementations of an interface → goToImplementation. Callers/callees → prepareCallHierarchy, then incomingCalls / outgoingCalls.
 - Rename or signature change: findReferences once, then send every Edit together in one message. Don't grep, then read each file, then edit one at a time.
 - Trust LSP results; don't grep again to double-check them.
-Use grep/glob when there is no LSP tool or server for the language, or the target isn't a code symbol: string literals, comments, docs, config keys, file names, or text in generated/untyped code that LSP can't see.`;
+Use grep/glob when there is no LSP tool or server for the language, or the target isn't a code symbol: string literals, comments, docs, config keys, file names, or text in generated/untyped code that LSP can't see.
+
+## Lessons from past mistakes
+When you did something the wrong way and then found the right way (wrong command, flag, API, file or approach, or the user corrected you), and a future session could repeat it, save one line right away: \`bun ${shown}/lesson.ts add "<when X, do Y, not Z>"\` (-g if it applies to every project). Skip typos, flaky errors and things the repo already documents. Follow the lessons below; if one turns out wrong, remove it with \`lesson.ts rm [-g] <n>\` (numbers from \`lesson.ts list\`).${lessons || "\n(none saved yet)"}`;
 
 process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: context } }));
