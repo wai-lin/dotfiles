@@ -2,8 +2,8 @@
 // PreToolUse(Bash): enforce small, explicitly staged commits with one-line conventional messages.
 // Denies with a reason so the agent fixes the command itself. Anything it can't parse is allowed.
 
-// Rules shared with ~/dotfiles/claude/scripts/commit.ts (this plugin dir is ~/dotfiles/claude/plugin).
-import { problems } from "../../scripts/lib/conventional.ts";
+// Rules shared with ../scripts/commit.ts (this plugin is ~/dotfiles/claude/plugins/wai).
+import { problems } from "../scripts/lib/conventional.ts";
 
 const GIT = String.raw`\bgit\s+(?:-C\s+\S+\s+|-c\s+\S+\s+)*`;
 const BULK_ADD = new RegExp(GIT + String.raw`add\b[^;&|\n]*?\s(?:-A|--all|\.)(?=\s|$|[;&|])`);

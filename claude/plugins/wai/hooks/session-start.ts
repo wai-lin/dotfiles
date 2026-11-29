@@ -1,10 +1,10 @@
 #!/usr/bin/env bun
 // SessionStart: add the tool-batching rule and the list of reusable scripts to context.
 import { readdirSync, readFileSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 
 const root = realpathSync(process.env.CLAUDE_PLUGIN_ROOT ?? join(import.meta.dir, ".."));
-const dir = join(dirname(root), "scripts"); // ~/dotfiles/claude/scripts
+const dir = join(root, "scripts"); // ~/dotfiles/claude/plugins/wai/scripts
 const home = process.env.HOME ?? "";
 const shown = home && dir.startsWith(home) ? "~" + dir.slice(home.length) : dir;
 
@@ -28,7 +28,7 @@ Fewer round trips: don't make one call, read it, think, then make the next when 
   - Print compact, labelled output so one result is enough to decide the next step.
 - Keep separate calls when the next step depends on reading the previous result, or a step is destructive or needs confirmation.
 - One-off scripts go in the session scratchpad (or $TMPDIR), never in dotfiles.
-- Reusable scripts live in ${shown}/. Check the list below before writing a new one. Promote a script there only when it is clearly reusable across projects: first line after the shebang is a \`// usage:\` (or \`# usage:\`) comment, inputs come from args, no hardcoded paths.
+- Reusable scripts live in ${shown}/ (language- or framework-specific ones in that plugin's own scripts/, e.g. ~/dotfiles/claude/plugins/<lang>/scripts/). Check the list below before writing a new one. Promote a script only when it is clearly reusable across projects: first line after the shebang is a \`// usage:\` (or \`# usage:\`) comment, inputs come from args, no hardcoded paths.
 
 Scripts in ${shown}/:
 ${scripts.length ? scripts.join("\n") : "(none yet)"}`;

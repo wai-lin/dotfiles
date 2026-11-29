@@ -61,7 +61,7 @@ claude   = "latest"  # Claude Code CLI
 "~/.config/rex/init.lua"       = { source = "~/dotfiles/rex/init.lua" }
 "~/.claude/settings.json"      = { source = "~/dotfiles/claude/settings.json" }
 "~/.claude/statusline-command.sh" = { source = "~/dotfiles/claude/statusline-command.sh" }
-"~/.claude/skills/wai"         = { source = "~/dotfiles/claude/plugin" }  # loads as wai@skills-dir
+"~/.claude/skills/wai"         = { source = "~/dotfiles/claude/plugins/wai" }  # loads as wai@skills-dir
 "~/Library/Application Support/Code/User/settings.json"    = { source = "~/dotfiles/vscode/settings.json" }
 "~/Library/Application Support/Code/User/keybindings.json" = { source = "~/dotfiles/vscode/keybindings.json" }
 "~/Library/Application Support/Code/User/snippets"         = { source = "~/dotfiles/vscode/snippets" }
