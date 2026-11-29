@@ -19,6 +19,11 @@
             "type": "command",
             "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/check-commit.ts\"",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/package-manager.ts\"",
+            "timeout": 5
           }
         ]
       }
