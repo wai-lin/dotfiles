@@ -22,6 +22,28 @@
           }
         ]
       }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/track-failure.ts\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/stop-lessons.ts\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }
