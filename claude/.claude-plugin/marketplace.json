@@ -1,0 +1,10 @@
+{
+  "name": "dotfiles",
+  "owner": {
+    "name": "Wai Lin"
+  },
+  "metadata": {
+    "description": "Per-project language and framework plugins. The wai plugin is not listed: it loads everywhere from ~/.claude/skills/wai."
+  },
+  "plugins": []
+}
