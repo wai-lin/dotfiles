@@ -1,0 +1,132 @@
+# Global mise config for this Mac.
+# ~/.config/mise/config.toml -> ~/dotfiles/mise.toml
+#
+# Philosophy: the host stays thin. Node/Bun/Go/Rust work, databases and
+# project tooling live in the OrbStack "dev" machine (see orb/). The host only
+# gets apps, shell tools, and what needs macOS itself:
+#   - React Native (Xcode, iOS Simulator, Android emulator, Metro)
+#   - Godot (GPU / native window)
+#
+# Apply everything:   mise bootstrap
+# Preview:            mise bootstrap plan
+
+[settings]
+experimental = true
+
+# React Native Android (SDK is installed by Android Studio's setup wizard)
+[env]
+ANDROID_HOME = "{{ env.HOME }}/Library/Android/sdk"
+_.path = [
+  "{{ env.HOME }}/Library/Android/sdk/platform-tools",
+  "{{ env.HOME }}/Library/Android/sdk/emulator",
+]
+
+[settings.dotfiles]
+root = "~/dotfiles"
+default_mode = "symlink"
+
+# ---------------------------------------------------------------------------
+# Host runtimes + CLI tools
+# ---------------------------------------------------------------------------
+[tools]
+# runtimes that must exist on macOS: React Native + npx-based MCPs
+node = "lts"
+pnpm = "latest"
+bun  = "latest"
+java = "zulu-17"  # JDK 17 for React Native Android builds
+
+# shell + everyday CLI
+starship = "latest"
+fzf      = "latest"
+eza      = "latest"
+bat      = "latest"
+fd       = "latest"
+ripgrep  = "latest"
+jq       = "latest"
+gh       = "latest"
+lazygit  = "latest"
+helix    = "latest"
+yazi     = "latest"  # file picker used by helix (space e)
+mas      = "latest"  # Mac App Store CLI, used by the mas: packages below
+claude   = "latest"  # Claude Code CLI
+
+# ---------------------------------------------------------------------------
+# Dotfiles (symlinked from this repo)
+# ---------------------------------------------------------------------------
+[dotfiles]
+"~/.zshrc"                     = { source = "~/dotfiles/zsh/.zshrc" }
+"~/.config/git/config"         = { source = "~/dotfiles/git/config" }
+"~/.config/git/ignore"         = { source = "~/dotfiles/git/ignore" }
+"~/.config/helix"              = { source = "~/dotfiles/helix" }
+"~/.config/rex/init.lua"       = { source = "~/dotfiles/rex/init.lua" }
+"~/.claude/settings.json"      = { source = "~/dotfiles/claude/settings.json" }
+"~/.claude/statusline-command.sh" = { source = "~/dotfiles/claude/statusline-command.sh" }
+"~/.claude/skills/wai"         = { source = "~/dotfiles/claude/plugin" }  # loads as wai@skills-dir
+"~/Library/Application Support/Code/User/settings.json"    = { source = "~/dotfiles/vscode/settings.json" }
+"~/Library/Application Support/Code/User/keybindings.json" = { source = "~/dotfiles/vscode/keybindings.json" }
+"~/Library/Application Support/Code/User/snippets"         = { source = "~/dotfiles/vscode/snippets" }
+# OrbStack ships docker plugins inside the app; register them with the docker CLI
+"~/.docker/cli-plugins/docker-compose" = { source = "/Applications/OrbStack.app/Contents/MacOS/xbin/docker-compose" }
+"~/.docker/cli-plugins/docker-buildx"  = { source = "/Applications/OrbStack.app/Contents/MacOS/xbin/docker-buildx" }
+
+# ---------------------------------------------------------------------------
+# Apps, fonts, system formulae
+# ---------------------------------------------------------------------------
+[bootstrap.packages]
+# apps
+"brew-cask:google-chrome"      = "latest"
+"brew-cask:brave-browser"      = "latest"
+"brew-cask:claude"             = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:orbstack"           = "latest"
+"brew-cask:screen-studio"      = "latest"
+"brew-cask:godot"              = "latest"
+"brew-cask:android-studio"     = "latest"  # Android SDK + emulator for React Native
+
+# fonts (Dank Mono isn't on Homebrew; installed by hand from the backup)
+"brew-cask:font-jetbrains-maple-mono"   = "latest"
+"brew-cask:font-monaspace"              = "latest"
+"brew-cask:font-google-sans-code"       = "latest"
+"brew-cask:font-montserrat"             = "latest"
+"brew-cask:font-symbols-only-nerd-font" = "latest"
+
+# formulae
+"brew:gnupg"                   = "latest"
+"brew:pinentry-mac"            = "latest"
+"brew:zsh-autosuggestions"     = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
+"brew:watchman"                = "latest"  # React Native / Metro file watching
+"brew:cocoapods"               = "latest"  # React Native iOS
+
+# Mac App Store
+"mas:441258766"  = "latest"  # Magnet
+"mas:497799835"  = "latest"  # Xcode (iOS / React Native)
+"mas:1500855883" = "latest"  # CapCut
+
+# ---------------------------------------------------------------------------
+# Shared dev services (Postgres, Redis) on OrbStack's Docker engine
+# ---------------------------------------------------------------------------
+[bootstrap.compose.services]
+project_dir = "{{ env.HOME }}/dotfiles/orb/services"
+command = ["/Applications/OrbStack.app/Contents/MacOS/xbin/docker", "compose"]
+
+# ---------------------------------------------------------------------------
+# macOS preferences (captured from this Mac on 2026-11-28)
+# Preview: mise bootstrap macos defaults apply --dry-run
+# ---------------------------------------------------------------------------
+[bootstrap.settings.macos.defaults]
+NSGlobalDomain = { AppleInterfaceStyle = "Dark", AppleAccentColor = 4, AppleHighlightColor = "1.000000 0.874510 0.701961 Orange", AppleReduceDesktopTinting = true, AppleShowAllExtensions = true, "com.apple.trackpad.scaling" = 1.5, "com.apple.trackpad.forceClick" = true }
+
+"com.apple.dock" = { autohide = true, magnification = true, tilesize = 46.0, largesize = 62.0, mineffect = "scale", show-recents = false, expose-group-apps = true }
+
+# Stage Manager off-style desktop, no edge-drag tiling (Magnet handles windows)
+"com.apple.WindowManager" = { AutoHide = true, HideDesktop = true, StandardHideDesktopIcons = true, EnableTilingByEdgeDrag = false, EnableTopTilingByEdgeDrag = false, EnableTiledWindowMargins = true }
+
+# search the current folder, folders first
+"com.apple.finder" = { FXDefaultSearchScope = "SCcf", _FXSortFoldersFirst = true }
+
+# tap to click, drag with drag lock (built-in + Bluetooth trackpads)
+"com.apple.AppleMultitouchTrackpad" = { Clicking = true, Dragging = true, DragLock = true, TrackpadThreeFingerDrag = false }
+"com.apple.driver.AppleBluetoothMultitouch.trackpad" = { Clicking = true, Dragging = true, DragLock = true, TrackpadThreeFingerDrag = false }
+
+# On a fresh Mac, log out once after the first bootstrap so these take effect.
