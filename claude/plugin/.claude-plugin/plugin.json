@@ -1,0 +1,7 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "wai",
+  "version": "0.1.0",
+  "description": "Personal workflow: conventional one-line commits in small chunks, and batched tool calls via reusable Bun/Python scripts.",
+  "author": { "name": "Wai Lin" }
+}
