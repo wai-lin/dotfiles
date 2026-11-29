@@ -31,6 +31,15 @@ Fewer round trips: don't make one call, read it, think, then make the next when 
 - Reusable scripts live in ${shown}/ (language- or framework-specific ones in that plugin's own scripts/, e.g. ~/dotfiles/claude/plugins/<lang>/scripts/). Check the list below before writing a new one. Promote a script only when it is clearly reusable across projects: first line after the shebang is a \`// usage:\` (or \`# usage:\`) comment, inputs come from args, no hardcoded paths.
 
 Scripts in ${shown}/:
-${scripts.length ? scripts.join("\n") : "(none yet)"}`;
+${scripts.length ? scripts.join("\n") : "(none yet)"}
+
+## Code navigation: LSP before grep
+When the LSP tool is available and a language server covers the file, use it for code symbols instead of grep/glob plus reading files to find matches:
+- Where is X defined → goToDefinition. Who uses X → findReferences. What is X / its type → hover.
+- Find a symbol by name → workspaceSymbol. Outline a file → documentSymbol (instead of reading the whole file).
+- Implementations of an interface → goToImplementation. Callers/callees → prepareCallHierarchy, then incomingCalls / outgoingCalls.
+- Rename or signature change: findReferences once, then send every Edit together in one message. Don't grep, then read each file, then edit one at a time.
+- Trust LSP results; don't grep again to double-check them.
+Use grep/glob when there is no LSP tool or server for the language, or the target isn't a code symbol: string literals, comments, docs, config keys, file names, or text in generated/untyped code that LSP can't see.`;
 
 process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: context } }));
