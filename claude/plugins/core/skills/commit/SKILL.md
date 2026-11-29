@@ -10,7 +10,7 @@ description: How to make git commits. Use whenever you are about to stage change
 Get everything in one call:
 
 ```bash
-bun ~/dotfiles/claude/plugins/wai/scripts/commit-context.ts
+bun ~/dotfiles/claude/plugins/core/scripts/commit-context.ts
 ```
 
 It prints the branch, status, staged and unstaged stats, the diff, the recent log,
@@ -58,7 +58,7 @@ Use `commit.ts`, not hand-written `git add` / `git commit` lines. Each commit is
 `-t type [-s scope] [-b] -m "subject" <files...> [-p hunks.patch]`, and commits are separated by `--`:
 
 ```bash
-bun ~/dotfiles/claude/plugins/wai/scripts/commit.ts \
+bun ~/dotfiles/claude/plugins/core/scripts/commit.ts \
   -t fix -s auth -m "refresh token before expiry" src/auth/token.ts src/auth/token.test.ts \
   -- -t chore -m "bump vite to 8.1" package.json pnpm-lock.yaml
 ```

@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 
 const root = realpathSync(process.env.CLAUDE_PLUGIN_ROOT ?? join(import.meta.dir, ".."));
-const dir = join(root, "scripts"); // ~/dotfiles/claude/plugins/wai/scripts
+const dir = join(root, "scripts"); // ~/dotfiles/claude/plugins/core/scripts
 const home = process.env.HOME ?? "";
 const shown = home && dir.startsWith(home) ? "~" + dir.slice(home.length) : dir;
 

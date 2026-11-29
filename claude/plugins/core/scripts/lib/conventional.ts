@@ -1,4 +1,4 @@
-// Shared commit-message rules: used by commit.ts and the wai plugin's check-commit hook.
+// Shared commit-message rules: used by commit.ts and the core plugin's check-commit hook.
 export const TYPES = ["feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "ci", "chore", "revert"];
 export const MAX = 72;
 const SUBJECT = new RegExp(`^(${TYPES.join("|")})(\\([a-z0-9._/-]+\\))?!?: \\S.*$`);

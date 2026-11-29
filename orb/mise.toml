@@ -67,4 +67,4 @@ claude   = "latest"
 "~/.config/helix"                 = { source = "~/dotfiles/helix" }
 "~/.claude/settings.json"         = { source = "~/dotfiles/claude/settings.json" }
 "~/.claude/statusline-command.sh" = { source = "~/dotfiles/claude/statusline-command.sh" }
-"~/.claude/skills/wai"            = { source = "~/dotfiles/claude/plugins/wai" }  # loads as wai@skills-dir
+"~/.claude/skills/core" = { source = "~/dotfiles/claude/plugins/core" }  # loads as core@skills-dir
