@@ -1,0 +1,40 @@
+# Traefik routes for compose.yaml: each published port goes to one service.
+# Postgres and Redis are plain TCP with no TLS, so they can only be routed by port
+# (HostSNI(`*`) means "any connection on this entrypoint").
+
+tcp:
+  routers:
+    postgres:
+      entryPoints: [postgres]
+      rule: HostSNI(`*`)
+      service: postgres
+    redis:
+      entryPoints: [redis]
+      rule: HostSNI(`*`)
+      service: redis
+    turso-admin:
+      entryPoints: [turso-admin]
+      rule: HostSNI(`*`)
+      service: turso-admin
+  services:
+    postgres:
+      loadBalancer:
+        servers: [{ address: "postgres:5432" }]
+    redis:
+      loadBalancer:
+        servers: [{ address: "redis:6379" }]
+    turso-admin:
+      loadBalancer:
+        servers: [{ address: "turso:8081" }]
+
+http:
+  routers:
+    # Any hostname: Traefik keeps the Host header, which sqld reads to pick the database.
+    turso:
+      entryPoints: [turso]
+      rule: PathPrefix(`/`)
+      service: turso
+  services:
+    turso:
+      loadBalancer:
+        servers: [{ url: "http://turso:8080" }]
