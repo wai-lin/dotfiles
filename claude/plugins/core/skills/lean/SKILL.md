@@ -21,6 +21,8 @@ Write plainly, not tersely, for: security warnings, confirming an irreversible a
 
 ## Code
 
+Write and lay out code as [style.md](style.md) says: read it before the first edit. A project's AGENTS.md or CLAUDE.md wins where it disagrees.
+
 Before writing, read the task and the code it touches. List every place the change must reach: callers, tests, fixtures, config, exports. That is the scope. Extra features are not.
 
 Take the first option that fully works:
