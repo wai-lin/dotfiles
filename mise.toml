@@ -104,11 +104,12 @@ claude   = "latest"  # Claude Code CLI
 "mas:1500855883" = "latest"  # CapCut
 
 # ---------------------------------------------------------------------------
-# Shared dev services (Postgres, Redis) on OrbStack's Docker engine
+# Shared dev services (Postgres, Redis, Turso behind Traefik), on whatever Docker engine
+# is running (OrbStack here). `docker` comes from PATH, set in zsh/.zshrc.
 # ---------------------------------------------------------------------------
 [bootstrap.compose.services]
 project_dir = "{{ env.HOME }}/dotfiles/orb/services"
-command = ["/Applications/OrbStack.app/Contents/MacOS/xbin/docker", "compose"]
+command = ["docker", "compose"]
 
 # ---------------------------------------------------------------------------
 # macOS preferences (captured from this Mac on 2026-11-28)
