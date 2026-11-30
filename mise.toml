@@ -82,6 +82,8 @@ claude   = "latest"  # Claude Code CLI
 "brew-cask:screen-studio"      = "latest"
 "brew-cask:godot"              = "latest"
 "brew-cask:android-studio"     = "latest"  # Android SDK + emulator for React Native
+"brew-cask:cloudflare-warp"    = "latest"
+"brew-cask:search-browser"     = "latest"
 
 # fonts (Dank Mono isn't on Homebrew; installed by hand from the backup)
 "brew-cask:font-jetbrains-maple-mono"   = "latest"
