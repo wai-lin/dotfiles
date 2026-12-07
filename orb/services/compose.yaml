@@ -7,6 +7,8 @@
 #   redis         localhost:6379
 #   turso         http://<db>.turso.localhost:8080   (one URL per database, see below)
 #   turso admin   localhost:8081
+#   pgweb         http://localhost:8082   (Postgres web UI)
+#   redis insight http://localhost:8083   (Redis web UI)
 # From the OrbStack dev machine, use host.orb.internal instead of localhost, and
 # http://<db>.turso.local:8080 for turso.
 #
@@ -23,11 +25,15 @@ services:
       - --entrypoints.redis.address=:6379
       - --entrypoints.turso.address=:8080
       - --entrypoints.turso-admin.address=:8081
+      - --entrypoints.pgweb.address=:8082
+      - --entrypoints.redisinsight.address=:8083
     ports:
       - "5432:5432"
       - "6379:6379"
       - "8080:8080"
       - "8081:8081"
+      - "8082:8082"
+      - "8083:8083"
     volumes:
       - ./traefik.yaml:/etc/traefik/routes.yaml:ro
 
@@ -53,6 +59,31 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       retries: 10
+
+  # Postgres web UI, signed in to the postgres service. Switch databases from its menu.
+  pgweb:
+    image: sosedoff/pgweb:0.17.0
+    restart: unless-stopped
+    environment:
+      PGWEB_DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Redis web UI. The redis service shows up as the "local" connection once you accept
+  # its terms on first open (it reads the RI_REDIS_ settings only after that).
+  redisinsight:
+    image: redis/redisinsight:3.10.2
+    restart: unless-stopped
+    environment:
+      RI_REDIS_HOST: redis
+      RI_REDIS_PORT: "6379"
+      RI_REDIS_ALIAS: local
+    volumes:
+      - redisinsightdata:/data
+    depends_on:
+      redis:
+        condition: service_healthy
 
   # Local Turso: libSQL server (sqld) holding many databases (namespaces). No auth token.
   # sqld picks the database from the first label of the hostname, so each database has its
@@ -86,3 +117,4 @@ volumes:
   pgdata:
   redisdata:
   tursodata:
+  redisinsightdata:

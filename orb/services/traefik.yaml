@@ -29,6 +29,14 @@ tcp:
 
 http:
   routers:
+    pgweb:
+      entryPoints: [pgweb]
+      rule: PathPrefix(`/`)
+      service: pgweb
+    redisinsight:
+      entryPoints: [redisinsight]
+      rule: PathPrefix(`/`)
+      service: redisinsight
     # Any hostname: Traefik keeps the Host header, which sqld reads to pick the database.
     turso:
       entryPoints: [turso]
@@ -38,3 +46,9 @@ http:
     turso:
       loadBalancer:
         servers: [{ url: "http://turso:8080" }]
+    pgweb:
+      loadBalancer:
+        servers: [{ url: "http://pgweb:8081" }]
+    redisinsight:
+      loadBalancer:
+        servers: [{ url: "http://redisinsight:5540" }]
