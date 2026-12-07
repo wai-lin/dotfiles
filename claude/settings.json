@@ -19,11 +19,20 @@
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
   },
+  "enabledPlugins": {
+    "modern-web-guidance@googlechrome": true
+  },
   "extraKnownMarketplaces": {
     "dotfiles": {
       "source": {
         "source": "directory",
         "path": "/Users/wai-lin/dotfiles/claude"
+      }
+    },
+    "googlechrome": {
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
       }
     }
   },

@@ -115,6 +115,20 @@ project_dir = "{{ env.HOME }}/dotfiles/orb/services"
 command = ["docker", "compose"]
 
 # ---------------------------------------------------------------------------
+# Claude Code plugins. claude/settings.json declares the marketplaces and enables the
+# plugins, but Claude only fetches them in an interactive session. Runs last in `mise bootstrap`
+# (after tools, so `claude` exists); every step is safe to repeat and keeps the plugin current.
+# ---------------------------------------------------------------------------
+[tasks.bootstrap]
+description = "Install Claude Code plugins"
+run = [
+  # Chrome's Modern Web Guidance skills. `marketplace add` is a no-op once registered.
+  "claude plugin marketplace add GoogleChrome/modern-web-guidance",
+  "claude plugin install modern-web-guidance@googlechrome",
+  "claude plugin update modern-web-guidance@googlechrome",
+]
+
+# ---------------------------------------------------------------------------
 # macOS preferences (captured from this Mac on 2026-11-28)
 # Preview: mise bootstrap macos defaults apply --dry-run
 # ---------------------------------------------------------------------------
