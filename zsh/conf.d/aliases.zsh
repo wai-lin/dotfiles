@@ -6,6 +6,3 @@ alias vim="hx"
 # dotfiles
 alias dot="cd $DOTFILES"
 alias boot="mise bootstrap"
-
-# OrbStack dev machine
-alias dev="orb -m dev"

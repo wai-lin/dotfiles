@@ -9,8 +9,6 @@
 #   turso admin   localhost:8081
 #   pgweb         http://localhost:8082   (Postgres web UI)
 #   redis insight http://localhost:8083   (Redis web UI)
-# From the OrbStack dev machine, use host.orb.internal instead of localhost, and
-# http://<db>.turso.local:8080 for turso.
 #
 # Local-only dev credentials. Not for anything real.
 name: services
@@ -98,11 +96,6 @@ services:
     # The same version as `brew install libsql/sqld/sqld`. Change both together.
     image: ghcr.io/tursodatabase/libsql-server:v0.24.32
     restart: unless-stopped
-    labels:
-      # OrbStack only (other engines ignore it): lets the dev machine reach each database at
-      # <db>.turso.local, since its own localhost isn't this one. A wildcard right under
-      # .local doesn't work: macOS keeps .local for mDNS.
-      dev.orbstack.domains: "turso.local,*.turso.local"
     # The image's entrypoint adds --db-path and --http-listen-addr from the SQLD_ variables below.
     command: ["/bin/sqld", "--enable-namespaces"]
     environment:

@@ -17,7 +17,6 @@
   "git.autofetch": true,
   "js/ts.updateImportsOnFileMove.enabled": "never",
   "security.promptForLocalFileProtocolHandling": false,
-  "workbench.colorTheme": "Matcha Koicha",
   "workbench.iconTheme": "pixel-icons",
   "workbench.panel.showLabels": false,
   "workbench.secondarySideBar.defaultVisibility": "hidden",
@@ -40,27 +39,6 @@
   "claudeCode.preferredLocation": "panel",
   "claudeCode.hideOnboarding": true,
 
-  // ==============================
-  // Remote: OrbStack "dev" machine (ssh host: dev@orb)
-  // Language extensions live on the remote side, not on the Mac.
-  // ==============================
-  "remote.SSH.defaultExtensions": [
-    "anthropic.claude-code",
-    "bradlc.vscode-tailwindcss",
-    "dbaeumer.vscode-eslint",
-    "oxc.oxc-vscode",
-    "vue.volar",
-    "svelte.svelte-vscode",
-    "vitest.explorer",
-    "sumneko.lua",
-    "golang.go",
-    "rust-lang.rust-analyzer",
-    "ms-python.python",
-    "bmewburn.vscode-intelephense-client",
-    "laravel.vscode-laravel",
-    "github.vscode-github-actions",
-    "pushqrdx.inline-html"
-  ],
   "json.schemaDownload.trustedDomains": {
     "https://anthropic.com": true,
     "https://developer.microsoft.com/json-schemas/": true,
@@ -71,5 +49,6 @@
     "https://schemastore.azurewebsites.net/": true,
     "https://spec.openapis.org/": true,
     "https://www.schemastore.org/": true
-  }
+  },
+  "workbench.colorTheme": "Dark Modern"
 }

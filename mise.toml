@@ -1,11 +1,10 @@
 # Global mise config for this Mac.
 # ~/.config/mise/config.toml -> ~/dotfiles/mise.toml
 #
-# Philosophy: the host stays thin. Node/Bun/Go/Rust work, databases and
-# project tooling live in the OrbStack "dev" machine (see orb/). The host only
-# gets apps, shell tools, and what needs macOS itself:
-#   - React Native (Xcode, iOS Simulator, Android emulator, Metro)
-#   - Godot (GPU / native window)
+# Philosophy: all development runs on the Mac itself: runtimes, project tooling,
+# builds, tests (Playwright included) and native work (React Native, Godot).
+# OrbStack only runs the shared dev services in Docker (orb/services), so no
+# Linux VM eats CPU and memory alongside the Mac.
 #
 # Apply everything:   mise bootstrap
 # Preview:            mise bootstrap plan
@@ -13,8 +12,8 @@
 [settings]
 experimental = true
 
-# React Native Android (SDK is installed by Android Studio's setup wizard)
 [env]
+# React Native Android (SDK is installed by Android Studio's setup wizard)
 ANDROID_HOME = "{{ env.HOME }}/Library/Android/sdk"
 _.path = [
   "{{ env.HOME }}/Library/Android/sdk/platform-tools",
@@ -26,14 +25,18 @@ root = "~/dotfiles"
 default_mode = "symlink"
 
 # ---------------------------------------------------------------------------
-# Host runtimes + CLI tools
+# Runtimes + CLI tools
 # ---------------------------------------------------------------------------
 [tools]
-# runtimes that must exist on macOS: React Native + npx-based MCPs
-node = "lts"
-pnpm = "latest"
-bun  = "latest"
-java = "zulu-17"  # JDK 17 for React Native Android builds
+# runtimes
+node   = "lts"
+pnpm   = "latest"
+bun    = "latest"
+python = "latest"
+uv     = "latest"
+go     = "latest"
+rust   = "stable"   # rustup-managed; includes cargo, clippy, rustfmt
+java   = "zulu-17"  # JDK 17 for React Native Android builds
 
 # shell + everyday CLI
 starship = "latest"
@@ -108,7 +111,8 @@ claude   = "latest"  # Claude Code CLI
 
 # ---------------------------------------------------------------------------
 # Shared dev services (Postgres, Redis, Turso behind Traefik), on whatever Docker engine
-# is running (OrbStack here). `docker` comes from PATH, set in zsh/.zshrc.
+# is running (OrbStack here). This is all OrbStack is for. `docker` comes from PATH, set
+# in zsh/.zshrc.
 # ---------------------------------------------------------------------------
 [bootstrap.compose.services]
 project_dir = "{{ env.HOME }}/dotfiles/orb/services"
@@ -120,12 +124,31 @@ command = ["docker", "compose"]
 # (after tools, so `claude` exists); every step is safe to repeat and keeps the plugin current.
 # ---------------------------------------------------------------------------
 [tasks.bootstrap]
-description = "Install Claude Code plugins"
+description = "Install Claude Code plugins and VS Code extensions"
 run = [
   # Chrome's Modern Web Guidance skills. `marketplace add` is a no-op once registered.
   "claude plugin marketplace add GoogleChrome/modern-web-guidance",
   "claude plugin install modern-web-guidance@googlechrome",
   "claude plugin update modern-web-guidance@googlechrome",
+  # VS Code language extensions (already-installed ones are skipped).
+  '''
+  code \
+    --install-extension anthropic.claude-code \
+    --install-extension bradlc.vscode-tailwindcss \
+    --install-extension dbaeumer.vscode-eslint \
+    --install-extension oxc.oxc-vscode \
+    --install-extension vue.volar \
+    --install-extension svelte.svelte-vscode \
+    --install-extension vitest.explorer \
+    --install-extension sumneko.lua \
+    --install-extension golang.go \
+    --install-extension rust-lang.rust-analyzer \
+    --install-extension ms-python.python \
+    --install-extension bmewburn.vscode-intelephense-client \
+    --install-extension laravel.vscode-laravel \
+    --install-extension github.vscode-github-actions \
+    --install-extension pushqrdx.inline-html
+  ''',
 ]
 
 # ---------------------------------------------------------------------------

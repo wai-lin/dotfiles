@@ -22,11 +22,8 @@ for f in "$DOTFILES"/zsh/conf.d/*.zsh(N.); do source "$f"; done
 
 # --- prompt + plugins (keep syntax-highlighting last) -----------------------
 eval "$(starship init zsh)"
-# (Homebrew prefix on the Mac, /usr/share on the OrbStack Ubuntu machine)
 for p in zsh-autosuggestions zsh-syntax-highlighting; do
-  for dir in /opt/homebrew/share /usr/share; do
-    [[ -f "$dir/$p/$p.zsh" ]] && { source "$dir/$p/$p.zsh"; break; }
-  done
+  [[ -f /opt/homebrew/share/$p/$p.zsh ]] && source /opt/homebrew/share/$p/$p.zsh
 done
 
 # machine-specific, not in git
