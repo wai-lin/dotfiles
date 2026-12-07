@@ -73,6 +73,7 @@ ${list}
 ${recurring ? "\nA failure seen in earlier sessions is a mistake sessions keep repeating here: save a lesson for it if you found the fix.\n" : ""}
 If one of these was a wrong approach that you then fixed by doing it a different way, and a future session could make the same mistake, save one line per lesson:
   bun ${script} add "<when X, do Y, not Z>"   (add -g if it applies to every project)
+If a saved lesson already covers it, sharpen that one with \`lesson.ts replace [-g] <n> "<lesson>"\` instead of adding another.
 Skip typos, flaky/transient errors, expected failures (a test you meant to fail), and anything the repo already documents. If nothing is worth saving, stop without saying anything.`;
   process.stdout.write(JSON.stringify({ decision: "block", reason }));
 } catch {}
