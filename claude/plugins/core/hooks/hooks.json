@@ -6,7 +6,7 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.ts\"",
-            "timeout": 5
+            "timeout": 30
           }
         ]
       }
@@ -18,12 +18,12 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/check-commit.ts\"",
-            "timeout": 5
+            "timeout": 30
           },
           {
             "type": "command",
             "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/package-manager.ts\"",
-            "timeout": 5
+            "timeout": 30
           }
         ]
       }
@@ -34,7 +34,7 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/turn-start.ts\"",
-            "timeout": 5
+            "timeout": 30
           }
         ]
       }
@@ -45,7 +45,7 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/track-failure.ts\"",
-            "timeout": 5
+            "timeout": 30
           }
         ]
       }
@@ -56,7 +56,7 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/stop-lessons.ts\"",
-            "timeout": 10
+            "timeout": 30
           }
         ]
       }
