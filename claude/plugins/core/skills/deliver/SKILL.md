@@ -1,0 +1,83 @@
+---
+name: deliver
+description: Take an idea from first question to landed change - grill it with docs, plan it in ordered waves with parallel steps marked, build each step with lean-dev (parallel steps in their own sessions and worktrees), then merge to main or open a PR as the project's AGENTS.md says. Use when the user invokes /deliver.
+argument-hint: "The idea, feature or fix to deliver"
+disable-model-invocation: true
+---
+
+# Deliver
+
+One session runs the whole path: **grill → plan → build → land**. The user approves the plan once; after that, run to the end without stopping, except for a decision that is truly theirs (see "When to stop").
+
+## 1. Grill
+
+Run [grill-with-docs](../grill-with-docs/SKILL.md) on the idea. Skip it only when the request already pins down what to build (a clear bug with a repro, a small, fully specified change); say so in one line and go to the plan.
+
+## 2. Plan
+
+Turn the settled decisions into an ordered plan of **waves**. A wave is a set of steps that can run at the same time; each wave starts only once the one before it has landed on the feature branch.
+
+- A **step** is a thin vertical slice, as [lean-dev](../lean-dev/SKILL.md) defines one: it ends in a state you can check, and it names the files or area it touches and what "done" looks like.
+- Steps share a wave only if none needs another's result and none touches another's files. When in doubt, put them in separate waves.
+- Riskiest or most uncertain work goes in the earliest wave.
+- A last check (full tests, a run of the real app) belongs to the plan's final wave, not to every step.
+
+Write the plan out like this, then put it on the task list:
+
+```
+Wave 1
+  1. <step>: <files/area> → <done when>
+Wave 2 (parallel)
+  2. <step>: ... → ...
+  3. <step>: ... → ...
+Wave 3
+  4. <final check>
+Landing: merge | pr (from AGENTS.md)
+```
+
+Also save it as `plan-<slug>.md` in the session scratchpad (or `$TMPDIR`) and give its absolute path, so later sessions can read it.
+
+**Landing rule.** Read the project's `AGENTS.md` for a `Landing: merge` or `Landing: pr` line. If there is none, ask the user which one, together with the plan approval, then write the line into `AGENTS.md` (create the file if needed). If `CLAUDE.md` doesn't already pull in `AGENTS.md`, add an `@AGENTS.md` line to it. These go in the first commit.
+
+Ask the user to approve the plan. Approval covers everything after it: creating branches, committing, starting sessions, merging their branches, and landing.
+
+## 3. Build
+
+Create the feature branch from an up-to-date main: `<prefix>/<slug>`, with the prefix the project already uses (else `feat/`, `fix/` or `refactor/`). Then, wave by wave:
+
+- **One step:** do it here with lean-dev, committing with the [commit](../commit/SKILL.md) skill.
+- **Several steps:** do one here and give each other step its own session in its own worktree, started from the feature branch tip (commit first). In the Claude desktop app, use the session tools (fresh context, worktree on). Outside it, use background subagents with worktree isolation. Each brief is self-contained: the plan file's path, which step is theirs, its files and "done when", "use /core:lean-dev, commit on your own branch with /core:commit, don't push, don't touch other steps' files".
+- **Closing the wave:** when every session reports back, read each one's branch diff, don't trust the report. Merge each branch into the feature branch, run the tests, and fix anything the merge broke before the next wave starts.
+
+Keep the task list current: one entry per step, with the session's name on steps running elsewhere.
+
+## 4. Land
+
+With the final check passed and the feature branch clean:
+
+- **`Landing: merge`:** update main, merge the feature branch into it, and run the tests on main. If main tracks a remote, push it.
+- **`Landing: pr`:** push the feature branch and open a PR to main with `gh pr create`: a title in commit style and a body saying what changed, how it was verified, and what wasn't. In the desktop app, bind the PR with the PR tools and offer Auto-fix. Never merge the PR yourself.
+
+## 5. Clean up
+
+Once everything is merged, remove what the run left behind. Check each item is merged before removing it (`git branch --merged`), and never force-delete unmerged work: list it instead.
+
+- **Step sessions:** archive every session this run started. In a terminal, stop any background agents still running.
+- **Worktrees:** remove each step's worktree (`git worktree remove <path>`, then `git worktree prune`).
+- **Step branches:** delete them locally (`git branch -d`), and on the remote if any were pushed.
+- **Feature branch:** with `Landing: merge`, delete it locally and on the remote. With `Landing: pr`, keep it until the PR is merged, then delete it locally (GitHub can delete the remote one) and switch back to an up-to-date main.
+- **Plan file:** delete the scratchpad plan once it has nothing left to track.
+
+## When to stop
+
+Stop and ask only when:
+
+- a step shows the plan is wrong (a settled decision no longer holds, or the work is much bigger than planned): say what changed and propose the new plan;
+- a merge conflict needs a product decision, not just a mechanical fix;
+- the two-strikes rule from lean-dev fires and the fix needs the user's call.
+
+Anything reversible: pick the sensible default, say it in one line, and keep going.
+
+## Done
+
+Close with: what landed and where (the merge commit on main, or the PR link), how it was verified, what wasn't verified, and what clean-up removed. Name anything still left open (a PR waiting for review, an unmerged branch) and what removes it.
