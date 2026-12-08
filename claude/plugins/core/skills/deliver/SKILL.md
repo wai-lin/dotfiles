@@ -35,21 +35,21 @@ Wave 3
 Landing: merge | pr (from AGENTS.md)
 ```
 
-Also save it as `plan-<slug>.md` in the session scratchpad (or `$TMPDIR`) and give its absolute path, so later sessions can read it.
+Once approved, the plan lives in the repo as `docs/plans/<slug>.md`, so every session started from the feature branch already has it: no handoff, no paths outside the repo. Above the waves, give it a short **Context** section: the goal, the decisions settled in the grill (pointing to glossary terms and ADRs rather than repeating them), and constraints the code can't show. Each step carries a status: `todo`, `running (<session>)` or `done (<commit>)`.
 
-**Landing rule.** Read the project's `AGENTS.md` for a `Landing: merge` or `Landing: pr` line. If there is none, ask the user which one, together with the plan approval, then write the line into `AGENTS.md` (create the file if needed). If `CLAUDE.md` doesn't already pull in `AGENTS.md`, add an `@AGENTS.md` line to it. These go in the first commit.
+**Landing rule.** Read the project's `AGENTS.md` for a `Landing: merge` or `Landing: pr` line. If there is none, ask the user which one, together with the plan approval, then write the line into `AGENTS.md` (create the file if needed). If `CLAUDE.md` doesn't already pull in `AGENTS.md`, add an `@AGENTS.md` line to it. These go in the first commit, with the plan file.
 
 Ask the user to approve the plan. Approval covers everything after it: creating branches, committing, starting sessions, merging their branches, and landing.
 
 ## 3. Build
 
-Create the feature branch from an up-to-date main: `<prefix>/<slug>`, with the prefix the project already uses (else `feat/`, `fix/` or `refactor/`). Then, wave by wave:
+Create the feature branch from an up-to-date main: `<prefix>/<slug>`, with the prefix the project already uses (else `feat/`, `fix/` or `refactor/`). Its first commit is the plan file (`docs: add plan for <slug>`). Then, wave by wave:
 
 - **One step:** do it here with lean-dev, committing with the [commit](../commit/SKILL.md) skill.
-- **Several steps:** do one here and give each other step its own session in its own worktree, started from the feature branch tip (commit first). In the Claude desktop app, use the session tools (fresh context, worktree on). Outside it, use background subagents with worktree isolation. Each brief is self-contained: the plan file's path, which step is theirs, its files and "done when", "use /core:lean-dev, commit on your own branch with /core:commit, don't push, don't touch other steps' files".
+- **Several steps:** do one here and give each other step its own session in its own worktree, started from the feature branch tip (commit first). In the Claude desktop app, use the session tools (fresh context, worktree on). Outside it, use background subagents with worktree isolation. The brief stays short, since the plan is already in their checkout: "Do step N of `docs/plans/<slug>.md`. Use /core:lean-dev, commit on your own branch with /core:commit, don't push, don't touch other steps' files or the plan file."
 - **Closing the wave:** when every session reports back, read each one's branch diff, don't trust the report. Merge each branch into the feature branch, run the tests, and fix anything the merge broke before the next wave starts.
 
-Keep the task list current: one entry per step, with the session's name on steps running elsewhere.
+Only this session edits the plan file, so parallel branches never conflict on it. Update each step's status as it starts and lands, and commit that with the wave's merge. If the plan changes, change the file first. Keep the task list in step with it: one entry per step, with the session's name on steps running elsewhere.
 
 ## 4. Land
 
@@ -62,11 +62,12 @@ With the final check passed and the feature branch clean:
 
 Once everything is merged, remove what the run left behind. Check each item is merged before removing it (`git branch --merged`), and never force-delete unmerged work: list it instead.
 
+- **Plan status:** first, bring the plan file up to date: each step `done (<commit>)` or `dropped (<why>)`, the landing (the merge commit on main, or the PR link), and anything deferred. Commit it (`docs: update plan for <slug>`), so the history keeps the final state.
+- **Plan file:** then delete it (`docs: remove plan for <slug>`) unless work is still left to track, such as deferred steps or a follow-up wave; what lasts belongs in the glossary, the ADRs or the code. With `Landing: merge`, both commits go on main and are pushed with it. With `Landing: pr`, don't wait for the merge: push both to the PR branch right after opening the PR, so the plan never reaches main. If you keep it, say why and where it is.
 - **Step sessions:** archive every session this run started. In a terminal, stop any background agents still running.
 - **Worktrees:** remove each step's worktree (`git worktree remove <path>`, then `git worktree prune`).
 - **Step branches:** delete them locally (`git branch -d`), and on the remote if any were pushed.
 - **Feature branch:** with `Landing: merge`, delete it locally and on the remote. With `Landing: pr`, keep it until the PR is merged, then delete it locally (GitHub can delete the remote one) and switch back to an up-to-date main.
-- **Plan file:** delete the scratchpad plan once it has nothing left to track.
 
 ## When to stop
 
