@@ -101,6 +101,7 @@ claude   = "latest"  # Claude Code CLI
 "brew:pinentry-mac"            = "latest"
 "brew:zsh-autosuggestions"     = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
+"brew:btop"                    = "latest"  # resource monitor
 "brew:watchman"                = "latest"  # React Native / Metro file watching
 "brew:cocoapods"               = "latest"  # React Native iOS
 
