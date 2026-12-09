@@ -1,19 +1,15 @@
 ---
 name: deliver
-description: Take an idea from first question to landed change - grill it with docs, plan it in ordered waves with parallel steps marked, build each step with lean-dev (parallel steps in their own sessions and worktrees), then merge to main or open a PR as the project's AGENTS.md says. Use when the user invokes /deliver.
+description: Implement already-settled decisions as a landed change - plan them in ordered waves with parallel steps marked, build each step with lean-dev (parallel steps in their own sessions and worktrees), then merge to main or open a PR as the project's AGENTS.md says. Use when the user invokes /deliver.
 argument-hint: "The idea, feature or fix to deliver"
 disable-model-invocation: true
 ---
 
 # Deliver
 
-One session runs the whole path: **grill → plan → build → land**. The user approves the plan once; after that, run to the end without stopping, except for a decision that is truly theirs (see "When to stop").
+One session runs the whole path: **plan → build → land**. It implements what is already decided: the user grills ideas separately, so the input is the decisions from an earlier grill (in this conversation, or in the glossary, ADRs or a spec the user points to) plus the request itself. If a decision the plan needs is still open, ask it together with the plan approval rather than running a grill. The user approves the plan once; after that, run to the end without stopping, except for a decision that is truly theirs (see "When to stop").
 
-## 1. Grill
-
-Run [grill-with-docs](../grill-with-docs/SKILL.md) on the idea. Skip it only when the request already pins down what to build (a clear bug with a repro, a small, fully specified change); say so in one line and go to the plan.
-
-## 2. Plan
+## 1. Plan
 
 Turn the settled decisions into an ordered plan of **waves**. A wave is a set of steps that can run at the same time; each wave starts only once the one before it has landed on the feature branch.
 
@@ -35,13 +31,13 @@ Wave 3
 Landing: merge | pr (from AGENTS.md)
 ```
 
-Once approved, the plan lives in the repo as `docs/plans/<slug>.md`, so every session started from the feature branch already has it: no handoff, no paths outside the repo. Above the waves, give it a short **Context** section: the goal, the decisions settled in the grill (pointing to glossary terms and ADRs rather than repeating them), and constraints the code can't show. Each step carries a status: `todo`, `running (<session>)` or `done (<commit>)`.
+Once approved, the plan lives in the repo as `docs/plans/<slug>.md`, so every session started from the feature branch already has it: no handoff, no paths outside the repo. Above the waves, give it a short **Context** section: the goal, the settled decisions (pointing to glossary terms and ADRs rather than repeating them), and constraints the code can't show. Each step carries a status: `todo`, `running (<session>)` or `done (<commit>)`.
 
 **Landing rule.** Read the project's `AGENTS.md` for a `Landing: merge` or `Landing: pr` line. If there is none, ask the user which one, together with the plan approval, then write the line into `AGENTS.md` (create the file if needed). If `CLAUDE.md` doesn't already pull in `AGENTS.md`, add an `@AGENTS.md` line to it. These go in the first commit, with the plan file.
 
 Ask the user to approve the plan. Approval covers everything after it: creating branches, committing, starting sessions, merging their branches, and landing.
 
-## 3. Build
+## 2. Build
 
 Create the feature branch from an up-to-date main: `<prefix>/<slug>`, with the prefix the project already uses (else `feat/`, `fix/` or `refactor/`). Its first commit is the plan file (`docs: add plan for <slug>`). Then, wave by wave:
 
@@ -51,14 +47,14 @@ Create the feature branch from an up-to-date main: `<prefix>/<slug>`, with the p
 
 Only this session edits the plan file, so parallel branches never conflict on it. Update each step's status as it starts and lands, and commit that with the wave's merge. If the plan changes, change the file first. Keep the task list in step with it: one entry per step, with the session's name on steps running elsewhere.
 
-## 4. Land
+## 3. Land
 
 With the final check passed and the feature branch clean:
 
 - **`Landing: merge`:** update main, merge the feature branch into it, and run the tests on main. If main tracks a remote, push it.
 - **`Landing: pr`:** push the feature branch and open a PR to main with `gh pr create`: a title in commit style and a body saying what changed, how it was verified, and what wasn't. In the desktop app, bind the PR with the PR tools and offer Auto-fix. Never merge the PR yourself.
 
-## 5. Clean up
+## 4. Clean up
 
 Once everything is merged, remove what the run left behind. Check each item is merged before removing it (`git branch --merged`), and never force-delete unmerged work: list it instead.
 
