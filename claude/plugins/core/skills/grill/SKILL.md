@@ -8,6 +8,10 @@ argument-hint: "The plan or idea to grill"
 
 Interview the user until you both hold the same understanding of the plan. Don't build anything until they confirm you're there.
 
+## Start in your own words
+
+Before the first round, look up the facts the idea touches, then restate in your own words, in two or three sentences, what you think the user wants and what problem it solves for them. Don't echo their phrasing: a restatement only catches a misunderstanding if it shows your reading. Mark the parts you guessed. Ask them to correct it, and build the first round on their answer.
+
 ## The design tree
 
 Every decision branches into the decisions that hang off it. The **frontier** is every open decision whose prerequisites are already settled: the questions you can ask now without guessing at answers you haven't heard.

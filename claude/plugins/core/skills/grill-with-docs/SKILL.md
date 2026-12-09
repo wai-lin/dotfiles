@@ -12,6 +12,8 @@ Run the interview exactly as the [grill](../grill/SKILL.md) skill says: read it 
 
 Look for `GLOSSARY.md` and `docs/adr/` at the repo root, or a `GLOSSARY-MAP.md` that lists several contexts, each with its own `GLOSSARY.md` (and maybe its own `docs/adr/`). Read what exists. Create files only when you have something to write.
 
+Then restate the idea in your own words, as grill says, using the glossary's terms: where the user's words don't map onto a term, say so in the restatement rather than picking one silently.
+
 ## During the interview
 
 - **Challenge against the glossary.** When the user's word conflicts with it, say so at once: "The glossary defines *cancellation* as X, but you mean Y. Which is it?"
