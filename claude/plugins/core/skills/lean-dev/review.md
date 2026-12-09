@@ -14,7 +14,7 @@ For the one fact the change's safety rests on ("no caller passes null", "the col
 
 ## Fresh-eyes review
 
-For the riskiest changes only, have one subagent with a fresh context review the diff: give it the goal, the diff, and what to hunt for (correctness, edge cases, security), and ask for findings with file:line and a concrete failing scenario. Verify each finding yourself before acting on it; drop the ones that don't hold up. One reviewer is enough: don't fan out several models or candidates unless the user asks.
+For the riskiest changes only, have one subagent with a fresh context review the diff: give it the goal, the diff commands, and the brief in [review/bugs.md](../review/bugs.md) pasted in full. Verify each finding yourself before acting on it; drop the ones that don't hold up. One reviewer is enough here; for a full review with a quality axis, the user runs /core:review.
 
 ## Self-check on the diff
 
