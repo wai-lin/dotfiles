@@ -32,6 +32,13 @@ export function lessonFile(scope: "global" | "project", cwd: string): string {
   return scope === "global" ? join(dir, "global.md") : join(dir, "projects", `${projectKey(cwd)}.md`);
 }
 
+// Per scope, so every lesson stays in context and earns its place. The env override is for tests.
+export const LESSON_CAP = Number(process.env.CLAUDE_LESSONS_CAP) || 25;
+export const MAX_LESSON_CHARS = 300;
+
+// One form for every way a lesson comes in: no list marker, single spaces, trimmed.
+export const normalizeLesson = (raw: string) => raw.replace(/^\s*-\s+/, "").replace(/\s+/g, " ").trim();
+
 export function readLessons(file: string): string[] {
   if (!existsSync(file)) return [];
   return readFileSync(file, "utf8")

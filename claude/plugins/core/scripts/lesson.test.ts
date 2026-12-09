@@ -29,6 +29,11 @@ test("add skips an exact duplicate even when full", () => {
   expect(run(["add", "-g", "A"]).out).toContain("already saved");
 });
 
+test("set cleans and dedupes like add", () => {
+  expect(run(["set", "-g"], "- Use  X\nuse x\n\nb\n").code).toBe(0);
+  expect(global()).toEqual(["- Use X", "- b"]);
+});
+
 test("replace rewrites one lesson in place", () => {
   for (const l of ["a", "b"]) run(["add", "-g", l]);
   expect(run(["replace", "-g", "2", "b merged with more"]).code).toBe(0);

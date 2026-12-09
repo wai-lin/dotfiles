@@ -2,7 +2,7 @@
 // SessionStart: add the tool-batching rule and the list of reusable scripts to context.
 import { readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
-import { lessonFile, projectKey, readLessons } from "../scripts/lib/lessons.ts";
+import { LESSON_CAP, lessonFile, projectKey, readLessons } from "../scripts/lib/lessons.ts";
 
 const root = realpathSync(process.env.CLAUDE_PLUGIN_ROOT ?? join(import.meta.dir, ".."));
 const dir = join(root, "scripts"); // ~/dotfiles/claude/plugins/core/scripts
@@ -24,9 +24,9 @@ let cwd = process.cwd();
 try {
   cwd = JSON.parse(await Bun.stdin.text()).cwd ?? cwd;
 } catch {}
-// All of them: lesson.ts caps each scope, so the list stays small without hiding old lessons.
+// All of them, numbered as lesson.ts counts them: lesson.ts caps each scope, so the list stays small without hiding old lessons.
 const section = (title: string, lessons: string[]) =>
-  lessons.length ? `\n${title}:\n${lessons.map((l) => `- ${l}`).join("\n")}` : "";
+  lessons.length ? `\n${title}:\n${lessons.map((l, i) => `${i + 1}. ${l}`).join("\n")}` : "";
 const lessons =
   section("All projects", readLessons(lessonFile("global", cwd))) +
   section(`This project (${projectKey(cwd)})`, readLessons(lessonFile("project", cwd)));
@@ -55,6 +55,6 @@ When the LSP tool is available and a language server covers the file, use it for
 Use grep/glob when there is no LSP tool or server for the language, or the target isn't a code symbol: string literals, comments, docs, config keys, file names, or text in generated/untyped code that LSP can't see.
 
 ## Lessons from past mistakes
-When you did something the wrong way and then found the right way (wrong command, flag, API, file or approach, or the user corrected you), and a future session could repeat it, save one line right away: \`bun ${shown}/lesson.ts add "<when X, do Y, not Z>"\` (-g if it applies to every project). Skip typos, flaky errors and things the repo already documents. If a lesson below already covers it, sharpen that one with \`lesson.ts replace [-g] <n> "<lesson>"\` instead of adding another. Each scope holds at most 25; when it's full, \`add\` says how to make room. Follow the lessons below; if one turns out wrong or stale, remove it with \`lesson.ts rm [-g] <n>\` (numbers from \`lesson.ts list\`).${lessons || "\n(none saved yet)"}`;
+When you did something the wrong way and then found the right way (wrong command, flag, API, file or approach, or the user corrected you), and a future session could repeat it, save one line right away: \`bun ${shown}/lesson.ts add "<when X, do Y, not Z>"\` (-g if it applies to every project). Skip typos, flaky errors and things the repo already documents. If a lesson below already covers it, sharpen that one with \`lesson.ts replace [-g] <n> "<lesson>"\` instead of adding another. Each scope holds at most ${LESSON_CAP}; when it's full, \`add\` says how to make room. Follow the lessons below; if one turns out wrong or stale, remove it with \`lesson.ts rm [-g] <n>\`. The numbers below are from when this session started; another session may have changed them since, so run \`lesson.ts list\` right before a replace or rm.${lessons || "\n(none saved yet)"}`;
 
 process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: context } }));

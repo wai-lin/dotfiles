@@ -47,4 +47,4 @@ when X, do Y, not Z
 EOF
 ```
 
-Use `set` without `-g` for the current project, or `-C <dir>` for another one. Finish with `lesson.ts list` and report the counts before and after.
+Use `set` without `-g` for the current project, or `-C <dir>` for another one. `set` refuses to empty a scope: when every lesson in one moves out or is dropped, write the scopes that receive lessons first, then clear it with `lesson.ts rm <n...>` listing all its numbers. Finish with `lesson.ts list` and report the counts before and after.
