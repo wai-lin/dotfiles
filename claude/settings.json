@@ -1,6 +1,8 @@
 {
   "env": {
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000"
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000",
+    "CONDUCTOR_DEEPSEEK": "opencode/deepseek-v4.1-flash-free",
+    "CONDUCTOR_MIMO": "opencode/mimo-v2.6-flash-free"
   },
   "hooks": {
     "SessionStart": [
@@ -20,7 +22,8 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "modern-web-guidance@googlechrome": true
+    "modern-web-guidance@googlechrome": true,
+    "conductor@dotfiles": true
   },
   "extraKnownMarketplaces": {
     "dotfiles": {
