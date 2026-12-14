@@ -38,6 +38,14 @@ http:
       rule: PathPrefix(`/`)
       service: redisinsight
     # Any hostname: Traefik keeps the Host header, which sqld reads to pick the database.
+    s3:
+      entryPoints: [s3]
+      rule: PathPrefix(`/`)
+      service: s3
+    s3-console:
+      entryPoints: [s3-console]
+      rule: PathPrefix(`/`)
+      service: s3-console
     turso:
       entryPoints: [turso]
       rule: PathPrefix(`/`)
@@ -49,6 +57,12 @@ http:
     pgweb:
       loadBalancer:
         servers: [{ url: "http://pgweb:8081" }]
+    s3:
+      loadBalancer:
+        servers: [{ url: "http://s3:9000" }]
+    s3-console:
+      loadBalancer:
+        servers: [{ url: "http://s3:9001" }]
     redisinsight:
       loadBalancer:
         servers: [{ url: "http://redisinsight:5540" }]

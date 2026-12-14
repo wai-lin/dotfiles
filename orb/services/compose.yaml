@@ -9,6 +9,8 @@
 #   turso admin   localhost:8081
 #   pgweb         http://localhost:8082   (Postgres web UI)
 #   redis insight http://localhost:8083   (Redis web UI)
+#   s3            http://localhost:9000   (rustfsadmin / rustfsadmin, path-style)
+#   s3 console    http://localhost:9001/rustfs/console/   (S3 web UI)
 #
 # Local-only dev credentials. Not for anything real.
 name: services
@@ -25,6 +27,8 @@ services:
       - --entrypoints.turso-admin.address=:8081
       - --entrypoints.pgweb.address=:8082
       - --entrypoints.redisinsight.address=:8083
+      - --entrypoints.s3.address=:9000
+      - --entrypoints.s3-console.address=:9001
     ports:
       - "5432:5432"
       - "6379:6379"
@@ -32,6 +36,8 @@ services:
       - "8081:8081"
       - "8082:8082"
       - "8083:8083"
+      - "9000:9000"
+      - "9001:9001"
     volumes:
       - ./traefik.yaml:/etc/traefik/routes.yaml:ro
 
@@ -106,8 +112,25 @@ services:
     volumes:
       - tursodata:/var/lib/sqld
 
+  # Local S3 (RustFS; MinIO's repo is archived). Use path-style URLs: endpoint
+  # http://localhost:9000, any region (us-east-1), forcePathStyle: true in the AWS SDK.
+  # Make buckets in the console or with: aws --endpoint-url http://localhost:9000 s3 mb s3://<bucket>
+  s3:
+    image: rustfs/rustfs:1.0.7
+    restart: unless-stopped
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: rustfsadmin
+      RUSTFS_SECRET_KEY: rustfsadmin
+    volumes:
+      - s3data:/data
+
 volumes:
   pgdata:
   redisdata:
   tursodata:
   redisinsightdata:
+  s3data:
