@@ -1,0 +1,30 @@
+// Permissions for conductor workers (opencode run --auto, one git worktree per task).
+// dispatch.ts passes this file as OPENCODE_CONFIG. The last matching rule wins.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "subagent", "resource": "*", "effect": "deny" },
+    { "action": "question", "resource": "*", "effect": "deny" },
+    // git state belongs to the conductor: workers only edit files
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset *", "effect": "deny" },
+    { "action": "shell", "resource": "git rebase *", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout *", "effect": "deny" },
+    { "action": "shell", "resource": "git switch *", "effect": "deny" },
+    { "action": "shell", "resource": "git worktree *", "effect": "deny" },
+    { "action": "shell", "resource": "git remote *", "effect": "deny" },
+    { "action": "shell", "resource": "gh *", "effect": "deny" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    // nothing that leaves the machine
+    { "action": "shell", "resource": "* publish*", "effect": "deny" },
+    { "action": "shell", "resource": "* deploy*", "effect": "deny" },
+    { "action": "shell", "resource": "vercel *", "effect": "deny" },
+    { "action": "shell", "resource": "fly *", "effect": "deny" },
+    { "action": "shell", "resource": "ssh *", "effect": "deny" },
+    { "action": "shell", "resource": "scp *", "effect": "deny" },
+    { "action": "shell", "resource": "rsync *", "effect": "deny" }
+  ]
+}
