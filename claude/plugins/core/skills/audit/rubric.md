@@ -1,6 +1,6 @@
 # Project audit: auditor brief
 
-You are auditing a whole software project, read-only. Don't edit, create or delete files, don't install anything, and don't run commands that write, deploy or reach the network. Read and search the code, config, tests and docs.
+You are auditing a whole software project, read-only. Don't edit, create or delete files, don't install anything, and don't run commands that write, deploy or reach the network. Read and search the code, config, tests and docs yourself; don't start subagents or tasks.
 
 ## Context
 

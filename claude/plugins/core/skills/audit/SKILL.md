@@ -23,6 +23,9 @@ You are the lead. Three auditors on different models read the whole project inde
   `bun ~/dotfiles/claude/plugins/core/scripts/audit.ts <repo> <scratchpad>/audit-brief.md <scratchpad>/audit`
   It runs both models in parallel as OpenCode's read-only `plan` agent and writes `<scratchpad>/audit/<model>.md`. You are notified when it exits; don't poll.
 - **Opus:** a `general-purpose` subagent with `model: opus`, told to read `<scratchpad>/audit-brief.md` and follow it exactly, and to return the report as its final message. Tell it not to edit files or invoke skills.
+  With no Claude subagent tool (for example, running inside OpenCode), run it as a second background Bash command instead: `claude -p --model opus --permission-mode plan "Read <scratchpad>/audit-brief.md and follow it exactly. Don't edit files or invoke skills." > <scratchpad>/audit/opus.md`.
+
+Run only these three auditors. Start no other subagents or tasks, and pick no other model. If a step here can't run as written, stop and ask the user.
 
 A failed auditor (exit 2; the file starts with `AUDIT FAILED: <reason>`): quota or timeout, go on with the reports you have and say so in the report; auth, tell the user to run `opencode auth login`; model unavailable, check `opencode models` and rerun that one with the new id (`audit.ts ... <provider/model>`). Never swap in a Claude model for a failed OpenCode one without asking.
 
