@@ -1,6 +1,6 @@
 ---
 name: lean-dev
-description: Lean development workflow for features, bug fixes and refactors - understand, slice, build, test, verify, ship - with the lean style on top. Use when the user says "lean dev", "lean-dev", asks to build a feature or fix a bug end to end, or invokes /lean-dev.
+description: Lean development workflow for features, bug fixes and refactors - understand, slice, build, test, verify, ship - with the lean style on top. Use when the user asks to build a feature or fix a bug end to end, names lean-dev, or invokes /lean-dev.
 argument-hint: "The feature, bug or change to work on"
 ---
 
@@ -25,7 +25,7 @@ Something broken or failing for an unclear reason → stop the loop and read [de
 - **Two strikes.** When two fixes resting on one assumption have both failed, write that assumption down and test it directly before a third fix.
 - **Don't block on reversible work.** Pick the sensible default, say which in one line, and keep going. Ask only for decisions that are hard to undo or are the user's to make.
 - **Repeated mistakes become structure.** When the same correction comes up twice, encode it (a type, a lint, a test, a script) or save it with `lesson.ts`.
-- **Long work.** When context is filling up or the work spans sessions, use the [handoff](../handoff/SKILL.md) skill rather than pressing on with a stale context.
+- **Long work.** When context is filling up or the work spans sessions, write a handoff as [handoff](../handoff/SKILL.md) says rather than pressing on with a stale context.
 
 ## Done
 

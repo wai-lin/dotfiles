@@ -1,6 +1,6 @@
 ---
 name: lean
-description: Lean mode for coding work. Tight, plain replies and the smallest change that fully solves the task. Use when the user says "lean mode", "be brief", "less tokens", "keep it simple", "don't over-engineer", or invokes /lean. A milder mix of caveman (terse output) and ponytail (minimal code).
+description: Lean mode for coding work: tight, plain replies and the smallest change that fully solves the task. Use when the user asks for brevity, fewer tokens or simpler code, or invokes /lean.
 ---
 
 # Lean

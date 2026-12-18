@@ -1,6 +1,6 @@
 ---
 name: commit
-description: How to make git commits. Use whenever you are about to stage changes or run git commit, or the user says "commit", "commit this", "make commits", "save this in git". Conventional commits, one line each, in small logically grouped chunks.
+description: How to make git commits. Use whenever you are about to stage or commit changes, or the user asks to commit. Conventional one-line commits in small, logically grouped chunks.
 ---
 
 # Committing

@@ -1,6 +1,6 @@
 ---
 name: grill
-description: Interview the user relentlessly about a plan, design or idea until you share one understanding of it. Use when the user says "grill me", "stress-test this", "poke holes in my plan", or invokes /grill.
+description: Interview the user relentlessly about a plan, design or idea until you share one understanding of it. Use when the user asks to be grilled or to stress-test a plan, or invokes /grill.
 argument-hint: "The plan or idea to grill"
 ---
 

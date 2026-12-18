@@ -1,6 +1,6 @@
 ---
 name: lean-refactor
-description: Restructure existing code toward the user's code style (readable code, just enough abstraction, predictable files and folders) without changing behavior, or review code against that style. Use when the user says "refactor", "clean up", "restructure", "reorganize the folders", "review against my style", or invokes /lean-refactor.
+description: Restructure existing code toward the user's code style (readable code, just enough abstraction, predictable files and folders) without changing behavior, or review code against that style. Use when the user asks to refactor, clean up or restructure code or folders, or to review code against their style, or invokes /lean-refactor.
 argument-hint: "The files, folder or module to refactor or review"
 ---
 
