@@ -85,6 +85,7 @@ opencode = "latest"  # OpenCode CLI: conductor plugin workers (OpenCode Go)
 "brew-cask:orbstack"           = "latest"
 "brew-cask:screen-studio"      = "latest"
 "brew-cask:godot"              = "latest"
+"brew-cask:blender"            = "latest"
 "brew-cask:android-studio"     = "latest"  # Android SDK + emulator for React Native
 "brew-cask:cloudflare-warp"    = "latest"
 "brew-cask:search-browser"     = "latest"
