@@ -17,15 +17,16 @@ Turn the settled decisions into an ordered plan of **waves**. A wave is a set of
 - Steps share a wave only if none needs another's result and none touches another's files. When in doubt, put them in separate waves.
 - Riskiest or most uncertain work goes in the earliest wave.
 - A last check (full tests, a run of the real app) belongs to the plan's final wave, not to every step.
+- Every step gets a **model tier**, picked by how much thinking it needs (see "Models" below): `small`, `medium` or `large`.
 
 Write the plan out like this, then put it on the task list:
 
 ```
 Wave 1
-  1. <step>: <files/area> → <done when>
+  1. <step> [medium]: <files/area> → <done when>
 Wave 2 (parallel)
-  2. <step>: ... → ...
-  3. <step>: ... → ...
+  2. <step> [small]: ... → ...
+  3. <step> [large]: ... → ...
 Wave 3
   4. <final check>
 Landing: merge | pr (from AGENTS.md)
@@ -35,6 +36,18 @@ Once approved, the plan lives in the repo as `docs/plans/<slug>.md`, so every se
 
 **Landing rule.** Read the project's `AGENTS.md` for a `Landing: merge` or `Landing: pr` line. If there is none, ask the user which one, together with the plan approval, then write the line into `AGENTS.md` (create the file if needed). If `CLAUDE.md` doesn't already pull in `AGENTS.md`, add an `@AGENTS.md` line to it. These go in the first commit, with the plan file.
 
+### Models
+
+Pick each step's tier from the work itself, not from how long the step's text is:
+
+| tier | for | Claude | OpenCode |
+|---|---|---|---|
+| `small` | mechanical: config, renames, boilerplate, docs, a small change with clear tests | `haiku` | `opencode-go/mimo-v2.6-flash` |
+| `medium` | a normal feature or fix across a few files | `sonnet` | `opencode-go/mimo-v2.6-pro` |
+| `large` | design or hard reasoning: tricky logic, concurrency, a new structure, an unclear bug | `opus` | `opencode-go/beam-contributor` |
+
+Use the Claude column when running in Claude Code, and the OpenCode column when running in OpenCode. Never use another model. A tier applies only to steps that run elsewhere. Steps done in this session use this session's model.
+
 Ask the user to approve the plan. Approval covers everything after it: creating branches, committing, starting sessions, merging their branches, and landing.
 
 ## 2. Build
@@ -42,7 +55,8 @@ Ask the user to approve the plan. Approval covers everything after it: creating 
 Create the feature branch from an up-to-date main: `<prefix>/<slug>`, with the prefix the project already uses (else `feat/`, `fix/` or `refactor/`). Its first commit is the plan file (`docs: add plan for <slug>`). Then, wave by wave:
 
 - **One step:** do it here with lean-dev, committing with the [commit](../commit/SKILL.md) skill.
-- **Several steps:** do one here and give each other step its own session in its own worktree, started from the feature branch tip (commit first). In the Claude desktop app, use the session tools (fresh context, worktree on). Outside it, use background subagents with worktree isolation. The brief stays short, since the plan is already in their checkout: "Do step N of `docs/plans/<slug>.md`. Use /core:lean-dev, commit on your own branch with /core:commit, don't push, don't touch other steps' files, the plan file or the board."
+- **Several steps:** do one here and give each other step its own session in its own worktree, started from the feature branch tip (commit first), on its tier's model. In the Claude desktop app, use the session tools (fresh context, worktree on, `model` set). In Claude Code outside the app, use background subagents with worktree isolation and `model` set. In OpenCode, create the worktree yourself (`git worktree add <path> -b <branch>` from the feature branch), then run the step as a background Bash command there: `opencode run --standalone --auto -m <model> --title "<slug> step N" "<brief>"`. Run **at most 2 step sessions or subagents at once**; the step done here doesn't count. If a wave has more steps, queue the rest and start the next one each time one finishes. The brief stays short, since the plan is already in their checkout: "Do step N of `docs/plans/<slug>.md`. Use /core:lean-dev, commit on your own branch with /core:commit, don't push, don't touch other steps' files, the plan file or the board."
+- **A failed step:** if its branch doesn't do what the step says, or its checks fail, give it one more try one tier up (`small` → `medium` → `large`), with a note on what went wrong. If it still fails at `large`, do it here or apply "When to stop".
 - **Closing the wave:** when every session reports back, read each one's branch diff, don't trust the report. Merge each branch into the feature branch, run the tests, and fix anything the merge broke before the next wave starts.
 
 Only this session edits the plan file and the board, so parallel branches never conflict on them. Move each step's card as it starts (`doing`, owner the session's name), blocks and lands (`done` with the merge commit), and commit the board with the wave's merge. If the plan changes, change the file first. Keep the task list in step with it: one entry per step, with the session's name on steps running elsewhere.
