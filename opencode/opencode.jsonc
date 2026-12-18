@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Auto-compact at ~200K tokens. OpenCode compacts when a conversation reaches
+  // the model's window minus `buffer`, so each model's window is capped at
+  // 216K and 16K (the minimum buffer) is kept free: 216K - 16K = 200K.
+  // Models not listed keep their full window and the default 15% buffer.
+  "compaction": { "auto": true, "buffer": 16000 },
+  "providers": {
+    "opencode-go": {
+      "models": {
+        "mimo-v2.6-flash":     { "limit": { "input": 216000 } },
+        "mimo-v2.6-pro":       { "limit": { "input": 216000 } },
+        "deepseek-v4.1-flash": { "limit": { "input": 216000 } },
+        "deepseek-v4-pro":     { "limit": { "input": 216000 } }
+      }
+    }
+  }
+}

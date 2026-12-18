@@ -64,6 +64,7 @@ opencode = "latest"  # OpenCode CLI: conductor plugin workers (OpenCode Go)
 "~/.config/helix"              = { source = "~/dotfiles/helix" }
 "~/.config/rex/init.lua"       = { source = "~/dotfiles/rex/init.lua" }
 "~/.claude/settings.json"      = { source = "~/dotfiles/claude/settings.json" }
+"~/.config/opencode/opencode.jsonc" = { source = "~/dotfiles/opencode/opencode.jsonc" }
 "~/.claude/statusline-command.sh" = { source = "~/dotfiles/claude/statusline-command.sh" }
 "~/.claude/skills/core" = { source = "~/dotfiles/claude/plugins/core" }  # loads as core@skills-dir
 "~/Library/Application Support/Code/User/settings.json"    = { source = "~/dotfiles/vscode/settings.json" }
