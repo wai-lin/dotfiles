@@ -2,7 +2,8 @@
   "env": {
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000",
     "CONDUCTOR_DEEPSEEK": "opencode-go/deepseek-v4.1-flash",
-    "CONDUCTOR_MIMO": "opencode-go/mimo-v2.6-flash"
+    "CONDUCTOR_MIMO": "opencode-go/mimo-v2.6-flash",
+    "CONDUCTOR_FREE": "opencode-go/beam-contributor"
   },
   "hooks": {
     "SessionStart": [

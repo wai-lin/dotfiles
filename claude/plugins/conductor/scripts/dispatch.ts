@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// usage: bun dispatch.ts new <id> | run <id> [mimo|deepseek|provider/model] [--timeout secs] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>   (run from the project repo)
+// usage: bun dispatch.ts new <id> | run <id> [mimo|deepseek|free|provider/model] [--timeout secs] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>   (run from the project repo)
 //
 // One task = one git worktree outside the repo, on branch conductor/<id>, plus a folder
 // .conductor/tasks/<id>/ in the repo holding spec.md, feedback.md and the attempt logs.
@@ -24,6 +24,8 @@ import { homedir } from "node:os";
 const MODELS: Record<string, string> = {
   deepseek: process.env.CONDUCTOR_DEEPSEEK ?? "opencode-go/deepseek-v4.1-flash",
   mimo: process.env.CONDUCTOR_MIMO ?? "opencode-go/mimo-v2.6-flash",
+  // $0 on OpenCode Go: the last try, and the fallback once the Go quota is used up
+  free: process.env.CONDUCTOR_FREE ?? "opencode-go/beam-contributor",
 };
 const WORKER_CONFIG = join(import.meta.dir, "../opencode/worker.jsonc");
 const TEST_FILE = /(^|\/)(tests?|__tests__|spec)\/|\.(test|spec)\.[^/]+$|_test\.[^/]+$|(^|\/)test_[^/]+\.py$/;
@@ -148,7 +150,7 @@ function classify(log: string, exitCode: number | null, timedOut: boolean) {
 }
 
 async function run(t: string, modelArg = "mimo") {
-  const model = MODELS[modelArg] ?? (modelArg?.includes("/") ? modelArg : die(`model: mimo, deepseek or provider/model`));
+  const model = MODELS[modelArg] ?? (modelArg?.includes("/") ? modelArg : die(`model: mimo, deepseek, free or provider/model`));
   const timeout = Number(flag("--timeout") ?? 600);
   readSpec(t);
   if (!existsSync(wt(t))) die(`no worktree for ${t}: run new first`);
@@ -208,7 +210,7 @@ async function verify(t: string, m: any, n: number, who: string, record: (code: 
 }
 
 async function accept(t: string, who: string) {
-  if (!who) die("usage: accept <id> <who>, e.g. accept cart-total fixer-opus");
+  if (!who) die("usage: accept <id> <who>, e.g. accept cart-total fixer-sonnet");
   const m = meta(t);
   if (!m.testsBase) die(`no attempts recorded for ${t}`);
   const n = m.attempts.length + 1;
@@ -252,7 +254,7 @@ function status(t?: string) {
   }
 }
 
-if (cmd !== "status" && !id) die("usage: bun dispatch.ts new <id> | run <id> [mimo|deepseek] [--timeout s] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>");
+if (cmd !== "status" && !id) die("usage: bun dispatch.ts new <id> | run <id> [mimo|deepseek|free] [--timeout s] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>");
 if (id && !/^[a-z0-9][a-z0-9-]*$/.test(id)) die("task id: lowercase, digits, dashes");
 switch (cmd) {
   case "new": await newTask(id); break;

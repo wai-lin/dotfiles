@@ -1,7 +1,7 @@
 ---
 name: conductor
 description: Planner-only main session. Plans, writes specs, dispatches implementation to OpenCode Go workers and verifies; never writes code. Start with `claude --agent conductor:conductor`.
-model: opus
+model: sonnet
 skills:
   - conductor
 ---

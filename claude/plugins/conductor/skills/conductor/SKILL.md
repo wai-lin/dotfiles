@@ -1,6 +1,6 @@
 ---
 name: conductor
-description: Planner-only mode. Claude plans, writes task specs and verifies; cheap OpenCode models write the code in git worktrees; Haiku and Opus subagents write tests and handle escalations. Use when the user asks to orchestrate work or delegate the implementation, names conductor, or invokes /conductor.
+description: Planner-only mode. Claude plans, writes task specs and verifies; cheap OpenCode models write the code in git worktrees; Haiku and Sonnet subagents write tests and handle escalations. Use when the user asks to orchestrate work or delegate the implementation, names conductor, or invokes /conductor.
 ---
 
 # Conductor
@@ -82,7 +82,7 @@ rules: ui
 
 1. `D new <id>` creates the worktree (outside the repo) and runs `setup`. Move the task's card to `doing`.
 2. If the proof is a test, spawn the `conductor:test-writer` subagent (Haiku by default) with the spec and the worktree path. It follows core:lean-dev's testing guide. It writes the tests there and commits them.
-3. Review the tests against the spec: do they pin the goal and the edge cases, and do they fail now for the right reason? If not, send Haiku your notes for **one** revision. Still wrong → spawn `conductor:test-writer` again with `model: opus` to redesign them.
+3. Review the tests against the spec: do they pin the goal and the edge cases, and do they fail now for the right reason? If not, send Haiku your notes for **one** revision. Still wrong → spawn `conductor:test-writer` again with `model: sonnet` to redesign them.
 4. Tests are the contract: any attempt that touches a test file fails automatically.
 
 ## 4. Dispatch and verify
@@ -94,6 +94,7 @@ Attempts, in order:
 | 1 | `D run <id>` (mimo, the default) | as written |
 | 2 | `D run <id> deepseek` | + feedback |
 | 3 | `D run <id> mimo` | sharpened + feedback |
+| 4 | `D run <id> free` (beam-contributor, $0) | + feedback |
 
 `run` resets the worktree to the test commit, runs the worker (10 min timeout, `--timeout` to change), rejects test-file changes, commits the attempt, runs the proof, and prints the diff stat and proof output. Exit codes: 0 passed, 1 proof failed, 2 touched tests, 3 no change, 10 quota, 11 auth, 12 timeout, 13 opencode missing, 14 model unavailable.
 
@@ -103,17 +104,17 @@ Exit 0 is not done. You verify:
 
 On a failure, diagnose it from the proof output and the attempt log (after two failures with no clear cause, use `core/lean-dev/debug.md`), then write `.conductor/tasks/<id>/feedback.md`: what went wrong, the trimmed error, and what to do instead. For attempt 3, also sharpen `spec.md`. Every failed attempt, crash or timeout counts.
 
-Always start `D run` as a background command (Bash `run_in_background`): a worker can take up to 10 minutes, longer than a foreground command may run. You are notified when it exits; don't poll. Then read its output file's tail. Independent tasks (no shared files, no dependency) may run in parallel, at most 3 at once.
+Always start `D run` as a background command (Bash `run_in_background`): a worker can take up to 10 minutes, longer than a foreground command may run. You are notified when it exits; don't poll. Then read its output file's tail. Independent tasks (no shared files, no dependency) may run in parallel, but **at most 2 at once**, counting workers (`D run`) and subagents (test-writer, fixer) together. Start the next one only when one of them finishes.
 
 ## 5. Escalate
 
-After 3 failed attempts, pick by the kind of failure:
+After 4 failed attempts, pick by the kind of failure:
 - **mechanical** (wrong API, a config detail, a test detail the worker kept missing) → `conductor:fixer` with the default Haiku;
-- **design or reasoning** (wrong approach, tricky logic, unclear structure) → `conductor:fixer` with `model: opus`.
+- **design or reasoning** (wrong approach, tricky logic, unclear structure) → `conductor:fixer` with `model: sonnet`.
 
-Give it the worktree path, `D prompt <id>` (spec, feedback and the coding rules in one) and the last proof output. Each gets **one** try; then run `D accept <id> fixer-haiku` (or `fixer-opus`): it commits the fixer's work, rejects test-file changes and runs the proof. Read the diff as in step 4. If it still fails, stop and ask the user, with what was tried and your diagnosis.
+Give it the worktree path, `D prompt <id>` (spec, feedback and the coding rules in one) and the last proof output. Each gets **one** try; then run `D accept <id> fixer-haiku` (or `fixer-sonnet`): it commits the fixer's work, rejects test-file changes and runs the proof. Read the diff as in step 4. If it still fails, stop and ask the user, with what was tried and your diagnosis.
 
-Exit 10 (quota): stop. Tell the user which tasks are done and which are left, that Go's 5-hour window resets on its own, and how to resume (`D status`, then continue from the first open task). Never switch to Claude models to finish without asking. Exit 11 or 13: tell the user to sign in (`opencode auth login`, OpenCode Go) or install (`mise install opencode`). Exit 14: the model id changed; check `opencode models` and set `CONDUCTOR_DEEPSEEK` / `CONDUCTOR_MIMO`.
+Exit 10 (quota): the Go 5-hour window is used up, so switch to `free`: rerun that attempt with `D run <id> free` (it doesn't count as a try), and use `free` for every later attempt and task in this run. Exit 10 from `free` too: stop. Tell the user which tasks are done and which are left, that Go's 5-hour window resets on its own, and how to resume (`D status`, then continue from the first open task). Never switch to Claude models to finish without asking. Exit 11 or 13: tell the user to sign in (`opencode auth login`, OpenCode Go) or install (`mise install opencode`). Exit 14: the model id changed; check `opencode models` and set `CONDUCTOR_DEEPSEEK` / `CONDUCTOR_MIMO` / `CONDUCTOR_FREE`.
 
 ## 6. Land
 
