@@ -90,9 +90,9 @@ Attempts, in order:
 
 | # | model | spec |
 |---|---|---|
-| 1 | `D run <id> deepseek` | as written |
-| 2 | `D run <id> mimo` | + feedback |
-| 3 | `D run <id> deepseek` | sharpened + feedback |
+| 1 | `D run <id>` (mimo, the default) | as written |
+| 2 | `D run <id> deepseek` | + feedback |
+| 3 | `D run <id> mimo` | sharpened + feedback |
 
 `run` resets the worktree to the test commit, runs the worker (10 min timeout, `--timeout` to change), rejects test-file changes, commits the attempt, runs the proof, and prints the diff stat and proof output. Exit codes: 0 passed, 1 proof failed, 2 touched tests, 3 no change, 10 quota, 11 auth, 12 timeout, 13 opencode missing, 14 model unavailable.
 

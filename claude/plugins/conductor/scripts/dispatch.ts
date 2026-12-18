@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// usage: bun dispatch.ts new <id> | run <id> <deepseek|mimo|provider/model> [--timeout secs] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>   (run from the project repo)
+// usage: bun dispatch.ts new <id> | run <id> [mimo|deepseek|provider/model] [--timeout secs] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>   (run from the project repo)
 //
 // One task = one git worktree outside the repo, on branch conductor/<id>, plus a folder
 // .conductor/tasks/<id>/ in the repo holding spec.md, feedback.md and the attempt logs.
@@ -136,7 +136,7 @@ async function newTask(t: string) {
     console.log(`setup    ${setup} -> exit ${r.exitCode}`);
     if (r.exitCode !== 0) die(tail(out(r), 30));
   }
-  console.log(`next: test-writer commits tests in the worktree, then: bun dispatch.ts run ${t} deepseek`);
+  console.log(`next: test-writer commits tests in the worktree, then: bun dispatch.ts run ${t}`);
 }
 
 function classify(log: string, exitCode: number | null, timedOut: boolean) {
@@ -147,8 +147,8 @@ function classify(log: string, exitCode: number | null, timedOut: boolean) {
   return exitCode === 0 ? 0 : -1;
 }
 
-async function run(t: string, modelArg: string) {
-  const model = MODELS[modelArg] ?? (modelArg?.includes("/") ? modelArg : die(`model: deepseek, mimo or provider/model`));
+async function run(t: string, modelArg = "mimo") {
+  const model = MODELS[modelArg] ?? (modelArg?.includes("/") ? modelArg : die(`model: mimo, deepseek or provider/model`));
   const timeout = Number(flag("--timeout") ?? 600);
   readSpec(t);
   if (!existsSync(wt(t))) die(`no worktree for ${t}: run new first`);
@@ -252,11 +252,11 @@ function status(t?: string) {
   }
 }
 
-if (cmd !== "status" && !id) die("usage: bun dispatch.ts new <id> | run <id> <deepseek|mimo> [--timeout s] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>");
+if (cmd !== "status" && !id) die("usage: bun dispatch.ts new <id> | run <id> [mimo|deepseek] [--timeout s] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>");
 if (id && !/^[a-z0-9][a-z0-9-]*$/.test(id)) die("task id: lowercase, digits, dashes");
 switch (cmd) {
   case "new": await newTask(id); break;
-  case "run": await run(id, rest[0]); break;
+  case "run": await run(id, rest[0]?.startsWith("--") ? undefined : rest[0]); break;
   case "prompt": console.log(workerPrompt(id)); break;
   case "accept": await accept(id, rest[0]); break;
   case "land": await land(id); break;
