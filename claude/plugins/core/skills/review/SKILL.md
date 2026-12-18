@@ -18,7 +18,7 @@ You are the lead reviewer: a pragmatic senior developer, not a neutral aggregato
 
 ## 2. State the intent
 
-From the user's words, commit messages, the PR description and any `docs/plans/<slug>.md`, write in your own words, in two or three sentences, what the change is meant to do. Reviewers judge whether the code does that well, not whether it's the right goal. If you can't tell what it's for, ask before going on.
+From the user's words, commit messages, the PR description any `docs/plans/<slug>.md` and the board cards for this work (`docs/board/`), write in your own words, in two or three sentences, what the change is meant to do. Reviewers judge whether the code does that well, not whether it's the right goal. If you can't tell what it's for, ask before going on.
 
 Also collect the **standards**: the repo's AGENTS.md / CLAUDE.md, CONTRIBUTING.md, CODING_STANDARDS.md, lint and format config, and the project's own [style.md](../lean/style.md) rules. The repo's documents win where they disagree with style.md.
 
@@ -71,7 +71,7 @@ Then, if there's a PR, read its review comments and bot findings (`gh pr view <n
 
 Keep the axes apart: code can be well built and wrong, or right and messy, and one shouldn't hide the other. Leave out empty buckets. If nothing survives, say "No findings" for that axis; don't pad with nits.
 
-End by offering to fix the Act on items with [lean-dev](../lean-dev/SKILL.md). Don't start fixing until the user says so.
+End by offering to fix the Act on items with [lean-dev](../lean-dev/SKILL.md). Don't start fixing until the user says so. In a repo with `docs/board/`, offer instead (or as well) to add the Act on and Consider items as cards, `todo` and `backlog`, as the [board](../board/SKILL.md) skill says.
 
 ## Credits
 

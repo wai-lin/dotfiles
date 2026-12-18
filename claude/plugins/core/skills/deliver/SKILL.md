@@ -31,7 +31,7 @@ Wave 3
 Landing: merge | pr (from AGENTS.md)
 ```
 
-Once approved, the plan lives in the repo as `docs/plans/<slug>.md`, so every session started from the feature branch already has it: no handoff, no paths outside the repo. Above the waves, give it a short **Context** section: the goal, the settled decisions (pointing to glossary terms and ADRs rather than repeating them), and constraints the code can't show. Each step carries a status: `todo`, `running (<session>)` or `done (<commit>)`.
+Once approved, the plan lives in the repo as `docs/plans/<slug>.md`, so every session started from the feature branch already has it: no handoff, no paths outside the repo. Above the waves, give it a short **Context** section: the goal, the settled decisions (pointing to glossary terms and ADRs rather than repeating them), and constraints the code can't show. Each step also gets a card on the repo's work board, as the [board](../board/SKILL.md) skill says (`--plan docs/plans/<slug>.md`, card id beside the step in the plan); the cards, not the plan, carry each step's status.
 
 **Landing rule.** Read the project's `AGENTS.md` for a `Landing: merge` or `Landing: pr` line. If there is none, ask the user which one, together with the plan approval, then write the line into `AGENTS.md` (create the file if needed). If `CLAUDE.md` doesn't already pull in `AGENTS.md`, add an `@AGENTS.md` line to it. These go in the first commit, with the plan file.
 
@@ -42,10 +42,10 @@ Ask the user to approve the plan. Approval covers everything after it: creating 
 Create the feature branch from an up-to-date main: `<prefix>/<slug>`, with the prefix the project already uses (else `feat/`, `fix/` or `refactor/`). Its first commit is the plan file (`docs: add plan for <slug>`). Then, wave by wave:
 
 - **One step:** do it here with lean-dev, committing with the [commit](../commit/SKILL.md) skill.
-- **Several steps:** do one here and give each other step its own session in its own worktree, started from the feature branch tip (commit first). In the Claude desktop app, use the session tools (fresh context, worktree on). Outside it, use background subagents with worktree isolation. The brief stays short, since the plan is already in their checkout: "Do step N of `docs/plans/<slug>.md`. Use /core:lean-dev, commit on your own branch with /core:commit, don't push, don't touch other steps' files or the plan file."
+- **Several steps:** do one here and give each other step its own session in its own worktree, started from the feature branch tip (commit first). In the Claude desktop app, use the session tools (fresh context, worktree on). Outside it, use background subagents with worktree isolation. The brief stays short, since the plan is already in their checkout: "Do step N of `docs/plans/<slug>.md`. Use /core:lean-dev, commit on your own branch with /core:commit, don't push, don't touch other steps' files, the plan file or the board."
 - **Closing the wave:** when every session reports back, read each one's branch diff, don't trust the report. Merge each branch into the feature branch, run the tests, and fix anything the merge broke before the next wave starts.
 
-Only this session edits the plan file, so parallel branches never conflict on it. Update each step's status as it starts and lands, and commit that with the wave's merge. If the plan changes, change the file first. Keep the task list in step with it: one entry per step, with the session's name on steps running elsewhere.
+Only this session edits the plan file and the board, so parallel branches never conflict on them. Move each step's card as it starts (`doing`, owner the session's name), blocks and lands (`done` with the merge commit), and commit the board with the wave's merge. If the plan changes, change the file first. Keep the task list in step with it: one entry per step, with the session's name on steps running elsewhere.
 
 ## 3. Land
 

@@ -11,7 +11,7 @@ Follow the [lean](../lean/SKILL.md) skill and its [style.md](../lean/style.md): 
 ## Two modes
 
 - **Build**: the sections below, then the browser check.
-- **Review** ("review my UI", "check the UX"): read the views and styles, check them against [checklist.md](checklist.md), and list findings as `file:line: problem → fix`, most important first. Edit nothing.
+- **Review** ("review my UI", "check the UX"): read the views and styles, check them against [checklist.md](checklist.md), and list findings as `file:line: problem → fix`, most important first. Edit nothing. In a repo with `docs/board/`, offer to add the ones to fix as `backlog` cards.
 
 ## How to build
 
@@ -39,4 +39,4 @@ A UI that compiles is not done. Open it in the browser (the built-in browser pan
 4. try the empty, loading and error states you can reach;
 5. take a screenshot and look at it.
 
-Say what you checked and what you couldn't.
+Say what you checked and what you couldn't. In a repo with `docs/board/`, the card moves to `done` only after this check; a check you couldn't run leaves it in `review` with a `note` saying what's left.

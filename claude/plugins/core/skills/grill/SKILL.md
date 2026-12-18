@@ -42,4 +42,4 @@ Keep each question short. Push on what is vague, what could break, edge cases, a
 
 ## Done
 
-The interview ends when the frontier is empty: every branch visited, nothing silently assumed. Then write one compact list of every decision settled, so nothing lives only in scattered answers, and ask the user to confirm it before you act on it.
+The interview ends when the frontier is empty: every branch visited, nothing silently assumed. Then write one compact list of every decision settled, so nothing lives only in scattered answers, and ask the user to confirm it before you act on it. In a repo with `docs/board/`, offer to add the work the decisions call for as cards (`todo` if it's ready to build, `backlog` if it's for later), as the [board](../board/SKILL.md) skill says.

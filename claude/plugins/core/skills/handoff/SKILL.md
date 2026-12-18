@@ -25,6 +25,8 @@ Short sections, only the ones that have content:
 - **Open questions**: what still needs the user.
 - **Suggested skills**: which skills the next agent should load, and when.
 
+In a repo with `docs/board/`, first bring the cards up to date as the [board](../board/SKILL.md) skill says (move them, `note` what's half done), then let **State** and **Next steps** point to card ids and `board.ts status` instead of retelling them.
+
 Point to anything already written down (files, specs, ADRs, issues, PRs, commits) by path, URL or hash. Don't copy their contents. Use `path:line` references rather than pasting code.
 
 Redact secrets and personal data: API keys, tokens, passwords, emails, anything from `.env` or a secrets folder.
