@@ -1,6 +1,6 @@
 ---
 name: conductor
-description: Planner-only mode. Claude plans, writes task specs and verifies; OpenCode Go models (DeepSeek V4.1 Flash, MiMo v2.6 Flash) write the code in git worktrees; Haiku and Opus subagents write tests and handle escalations. Use when the user says "conductor", "orchestrate this", "delegate the implementation", or invokes /conductor.
+description: Planner-only mode. Claude plans, writes task specs and verifies; cheap OpenCode models write the code in git worktrees; Haiku and Opus subagents write tests and handle escalations. Use when the user asks to orchestrate work or delegate the implementation, names conductor, or invokes /conductor.
 ---
 
 # Conductor
@@ -16,15 +16,17 @@ You keep using the user's core skills; only the hands-on coding moves to workers
 | Always, for replies | **core:lean** reply style: tight and plain |
 | Goal is vague or has open design choices | **core:grill** before planning |
 | Repo keeps a glossary or ADRs (`CONTEXT.md`, `docs/adr/`), or the domain words are fuzzy | **core:grill-with-docs** instead of grill |
-| Planning | **core:deliver**'s plan shape (waves, parallel steps marked) and **core:lean-dev**'s slicing: thin vertical slices, riskiest first |
+| Planning | the plan shape in `core/deliver/SKILL.md` (waves, parallel steps marked) and **core:lean-dev**'s slicing: thin vertical slices, riskiest first |
 | The goal is a cleanup or restructure, or feature work needs one first | **core:lean-refactor** to decide what to restructure; plan those as separate `refactor` tasks, landed before the feature tasks |
 | Pages, components or layouts | **core:lean-ui** for the design calls you put in the spec, and its browser check (`core/lean-ui/checklist.md`) after landing |
 | Writing a spec | the `rules:` line pastes the matching skills into the worker's prompt (see step 2) |
 | A task fails twice for a reason you can't see | read `core/lean-dev/debug.md` before writing feedback |
-| Every task landed | **core:review** on the uncommitted diff (step 7) |
+| Every task landed | the review in `core/review/SKILL.md` on the uncommitted diff (step 7) |
 | The user asks to commit | **core:commit** |
-| Context is filling up or the run spans sessions | **core:handoff**, including `D status` and the open task ids |
+| Context is filling up or the run spans sessions | a handoff as `core/handoff/SKILL.md` says, including `D status` and the open task ids |
 | You or a worker kept making the same mistake | save it with `lesson.ts`, as usual |
+
+review, deliver and handoff are user-only skills: read their files and follow them; the Skill tool can't load them.
 
 These skills were written for a session that edits code. Where one says to edit, fix or write code, turn that into a task spec or feedback for a worker instead.
 
@@ -37,7 +39,7 @@ In the desktop app, or any session not started with `claude --agent conductor:co
 ## 1. Plan
 
 1. Understand the goal. Look up facts yourself. If the goal is vague or has open design choices, run core:grill (or core:grill-with-docs) first.
-2. Write the plan to `docs/plans/<yyyy-mm-dd>-<slug>.md` in the same shape as core:deliver plans: goal, approach, and the tasks in ordered waves with parallel ones marked. Refactor tasks (core:lean-refactor) come before the feature tasks that need them.
+2. Write the plan to `docs/plans/<yyyy-mm-dd>-<slug>.md` in the same shape as `core/deliver/SKILL.md` plans: goal, approach, and the tasks in ordered waves with parallel ones marked. Refactor tasks (core:lean-refactor) come before the feature tasks that need them.
 3. Each task is one small vertical slice (ideally under ~150 changed lines) with:
    - an id (`kebab-case`), the files it touches, and what it depends on;
    - its **proof**: a command whose exit code says done (a test, type check, build, lint, or a script's output). If you can't name a proof, the task is too vague: split or sharpen it. UI work may use a browser check you do yourself, on top of a build proof.
@@ -120,7 +122,7 @@ Exit 10 (quota): stop. Tell the user which tasks are done and which are left, th
 
 When every task is landed:
 1. Run the whole project's checks once on the real tree.
-2. Run core:review on the uncommitted diff. Its fixes become new tasks through steps 2 to 6, not edits of yours; skip findings the user should decide and list them in the report.
+2. Review the uncommitted diff as `core/review/SKILL.md` says. Its fixes become new tasks through steps 2 to 6, not edits of yours; skip findings the user should decide and list them in the report.
 3. Remove `.conductor/active` and report:
 - what changed, per task, and which model did it (`D status`);
 - how it was verified (commands and results);
