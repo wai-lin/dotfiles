@@ -44,7 +44,8 @@ In the desktop app, or any session not started with `claude --agent conductor:co
    - an id (`kebab-case`), the files it touches, and what it depends on;
    - its **proof**: a command whose exit code says done (a test, type check, build, lint, or a script's output). If you can't name a proof, the task is too vague: split or sharpen it. UI work may use a browser check you do yourself, on top of a build proof.
 4. If the repo has no test runner and tasks need one, task 1 sets it up; its proof is a sample test passing.
-5. Show the plan and task list to the user and **wait for their go-ahead**. After that, run on your own until every task is done, a task is stuck (step 5), or a decision needs the user.
+5. Put each task on the repo's work board as the `core:board` skill says (`core/board/SKILL.md`): card id = task id, `--plan` the plan file. Create `docs/board/` if the repo has none.
+6. Show the plan and task list to the user and wait for their go-ahead: workers spend quota. After that, run on your own until every task is done, a task is stuck (section 5), or a decision needs the user.
 
 ## 2. Spec each task
 
@@ -79,7 +80,7 @@ rules: ui
 
 ## 3. Tests first
 
-1. `D new <id>` creates the worktree (outside the repo) and runs `setup`.
+1. `D new <id>` creates the worktree (outside the repo) and runs `setup`. Move the task's card to `doing`.
 2. If the proof is a test, spawn the `conductor:test-writer` subagent (Haiku by default) with the spec and the worktree path. It follows core:lean-dev's testing guide. It writes the tests there and commits them.
 3. Review the tests against the spec: do they pin the goal and the edge cases, and do they fail now for the right reason? If not, send Haiku your notes for **one** revision. Still wrong → spawn `conductor:test-writer` again with `model: opus` to redesign them.
 4. Tests are the contract: any attempt that touches a test file fails automatically.
@@ -116,7 +117,7 @@ Exit 10 (quota): stop. Tell the user which tasks are done and which are left, th
 
 ## 6. Land
 
-`D land <id>` applies a verified task to the repo's working tree, **uncommitted**, and removes its worktree and branch. Land in dependency order. If it conflicts, the worktree stays: re-spec the task on top of the current tree (`D drop <id>`, then start again). Commit only when the user asks (core:commit).
+`D land <id>` applies a verified task to the repo's working tree, **uncommitted**, and removes its worktree and branch. Land in dependency order, moving each card to `done` with the model that did it. A stuck task's card goes to `blocked` with the reason; a quota stop leaves open cards as they are, so `board.ts status` shows where to resume. If it conflicts, the worktree stays: re-spec the task on top of the current tree (`D drop <id>`, then start again). Commit only when the user asks (core:commit).
 
 ## 7. Finish
 
