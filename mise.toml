@@ -87,6 +87,7 @@ opencode = "latest"  # OpenCode CLI: deliver workers (OpenCode Go)
 "brew-cask:screen-studio"      = "latest"
 "brew-cask:godot"              = "latest"
 "brew-cask:blender"            = "latest"
+"brew-cask:raspberry-pi-imager" = "latest"
 "brew-cask:android-studio"     = "latest"  # Android SDK + emulator for React Native
 "brew-cask:cloudflare-warp"    = "latest"
 "brew-cask:search-browser"     = "latest"
