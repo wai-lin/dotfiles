@@ -26,6 +26,16 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/share/mise/shims/bun\" \"${CLAUDE_PLUGIN_ROOT}/hooks/no-opus.ts\"",
+            "timeout": 30
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
