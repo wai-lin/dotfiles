@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Audit the whole project with three auditors on different models (Claude Opus, and mimo-v2.6-pro and muse-ember-1.1 through OpenCode Go), each scoring every area 0-5 in quarter steps (bugs, security, end-user experience, accessibility, performance, reliability, code quality, architecture, tests, docs, dependencies, operations) with findings and suggested improvements; the lead verifies every finding and writes one report. Use when the user invokes /audit.
+description: Audit the whole project with three auditors on different models (Claude Sonnet at high effort, and mimo-v2.6-pro and muse-ember-1.1 through OpenCode Go), each scoring every area 0-5 in quarter steps (bugs, security, end-user experience, accessibility, performance, reliability, code quality, architecture, tests, docs, dependencies, operations) with findings and suggested improvements; the lead verifies every finding and writes one report. Use when the user invokes /audit.
 argument-hint: "Optional focus, path or areas to weight"
 disable-model-invocation: true
 ---
@@ -22,8 +22,8 @@ You are the lead. Three auditors on different models read the whole project inde
 - **OpenCode (mimo, muse):** as a background Bash command (it can take up to 30 minutes):
   `bun ~/dotfiles/claude/plugins/core/scripts/audit.ts <repo> <scratchpad>/audit-brief.md <scratchpad>/audit`
   It runs both models in parallel as OpenCode's read-only `plan` agent and writes `<scratchpad>/audit/<model>.md`. You are notified when it exits; don't poll.
-- **Opus:** a `general-purpose` subagent with `model: opus`, told to read `<scratchpad>/audit-brief.md` and follow it exactly, and to return the report as its final message. Tell it not to edit files or invoke skills.
-  With no Claude subagent tool (for example, running inside OpenCode), run it as a second background Bash command instead: `claude -p --model opus --permission-mode plan "Read <scratchpad>/audit-brief.md and follow it exactly. Don't edit files or invoke skills." > <scratchpad>/audit/opus.md`.
+- **Sonnet:** a `general-purpose` subagent with `model: sonnet` and `effort: high`, told to read `<scratchpad>/audit-brief.md` and follow it exactly, and to return the report as its final message. Tell it not to edit files or invoke skills.
+  With no Claude subagent tool (for example, running inside OpenCode), run it as a second background Bash command instead: `claude -p --model sonnet --effort high --permission-mode plan "Read <scratchpad>/audit-brief.md and follow it exactly. Don't edit files or invoke skills." > <scratchpad>/audit/sonnet.md`.
 
 Run only these three auditors. Start no other subagents or tasks, and pick no other model. If a step here can't run as written, stop and ask the user.
 
@@ -47,13 +47,13 @@ Write `docs/audits/<yyyy-mm-dd>.md` (add `-2` for a second one that day):
 
 ```
 # Audit <date>
-Auditors: opus, mimo-v2.6-pro, muse-ember-1.1 (<any that failed, and why>). Scope: <scope>.
+Auditors: sonnet, mimo-v2.6-pro, muse-ember-1.1 (<any that failed, and why>). Scope: <scope>.
 
 ## Summary
 <4–6 sentences: overall state, the biggest risks, the strongest areas>
 
 ## Scores
-| Area | Opus | Mimo | Muse | Final | Since last |
+| Area | Sonnet | Mimo | Muse | Final | Since last |
 |---|---|---|---|---|---|
 | Correctness | 3.5 | 2.75 | 3.25 | 3.25 | +0.5 |
 ...

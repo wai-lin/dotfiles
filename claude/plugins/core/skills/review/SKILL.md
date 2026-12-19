@@ -26,7 +26,7 @@ Look for a **spec**: an issue the commits reference (`#123`, `Closes #45`), a pa
 
 ## 3. Send the reviewers
 
-In one message, start one read-only `general-purpose` subagent per axis, each with a fresh context. Each brief holds the intent, the diff commands and commit list, and its axis's instructions in full (they don't know this skill). Writing each brief to a scratchpad file and telling the reviewer to read it and follow it works as well as pasting it:
+In one message, start one read-only `general-purpose` subagent per axis, each with a fresh context and `model: haiku`. Each brief holds the intent, the diff commands and commit list, and its axis's instructions in full (they don't know this skill). Writing each brief to a scratchpad file and telling the reviewer to read it and follow it works as well as pasting it:
 
 - **Bugs:** [bugs.md](bugs.md).
 - **Quality:** [quality.md](quality.md), plus the list of standards files from step 2.
