@@ -19,6 +19,7 @@ Follow the [lean](../lean/SKILL.md) skill and its [style.md](../lean/style.md): 
 - **Logic apart from rendering.** Parsing, formatting and validation go in plain logic files; views and client components only render and call them.
 - **Server-rendered HTML first** where the stack allows; add client code only for real client state.
 - **Mobile first.** Lay out for a 375px screen, then grow for larger ones.
+- **Current web platform.** Before writing HTML, CSS or client-side JS, look up the task in the `modern-web-guidance` skill (dialogs, popovers, forms, dark mode, container queries, view transitions, performance and the like), when it's available. Prefer the built-in platform feature it points to over a library or hand-rolled code.
 
 ## Visual direction
 
