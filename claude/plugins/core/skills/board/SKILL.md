@@ -6,7 +6,7 @@ argument-hint: "status | show | a card id | what to plan"
 
 # Board
 
-The board is `docs/board/` at the repo root: one markdown file per card, committed with the code, so every agent (Claude Code, OpenCode, conductor workers, sessions in other worktrees) sees the same work. `board.ts` reads and moves cards; write each card's Goal and Done-when yourself.
+The board is `docs/board/` at the repo root: one markdown file per card, committed with the code, so every agent (Claude Code, OpenCode, deliver workers, sessions in other worktrees) sees the same work. `board.ts` reads and moves cards; write each card's Goal and Done-when yourself.
 
 `board.ts` below is short for `bun ~/dotfiles/claude/plugins/core/scripts/board.ts`; write the full path in each command.
 
@@ -23,8 +23,8 @@ Columns: `backlog` (wanted, not planned yet) → `todo` (planned, ready) → `do
 
 ## Cards
 
-- **One card per slice of work** someone could pick up: a step of a plan, a bug, a conductor task. Not one per tool call or sub-step; those go on the task list.
-- **id:** short kebab-case naming the work (`login-form`, `fix-token-refresh`). For a conductor task, the card id is the task id.
+- **One card per slice of work** someone could pick up: a step of a plan, a bug. Not one per tool call or sub-step; those go on the task list.
+- **id:** short kebab-case naming the work (`login-form`, `fix-token-refresh`). For a deliver step, the card id is the step id.
 - **Goal:** one or two lines: what and why, in the project's glossary terms if it has one.
 - **Done when:** a result you can check (a test passes, a page renders, a command prints X). Same bar as a lean-dev slice.
 - Extra detail the next agent needs (files, constraints, links, decisions) goes in the card body under its own heading. Keep it short; the plan or spec holds the long form, linked with `--plan`.

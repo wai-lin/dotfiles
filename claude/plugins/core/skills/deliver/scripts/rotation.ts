@@ -14,7 +14,7 @@ import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 
 const LIST = join(import.meta.dir, "../rotation.json");
-const STATE = join(homedir(), ".cache/conductor/rotation-state.json");
+const STATE = join(homedir(), ".cache/deliver/rotation-state.json");
 const PAID_BLOCK_MS = 5 * 3600_000;
 const FREE_BLOCK_MS = 15 * 60_000;
 

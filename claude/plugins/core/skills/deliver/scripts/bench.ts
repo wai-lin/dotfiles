@@ -63,7 +63,7 @@ if (has("--list")) {
 const count = (out: string, k: "pass" | "fail") => Number(out.match(new RegExp(`(\\d+) ${k}`))?.[1] ?? 0);
 
 async function bench(model: string): Promise<Result> {
-  const dir = mkdtempSync(join(tmpdir(), "conductor-bench-"));
+  const dir = mkdtempSync(join(tmpdir(), "deliver-bench-"));
   cpSync(join(BENCH, "task"), dir, { recursive: true });
   await $`git init -q && git add -A && git -c user.email=b@b -c user.name=bench commit -qm "test: bench task"`.cwd(dir).quiet();
   const p = priceOf(model);

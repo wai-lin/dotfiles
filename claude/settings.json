@@ -23,8 +23,7 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "modern-web-guidance@googlechrome": true,
-    "conductor@dotfiles": true
+    "modern-web-guidance@googlechrome": true
   },
   "extraKnownMarketplaces": {
     "dotfiles": {

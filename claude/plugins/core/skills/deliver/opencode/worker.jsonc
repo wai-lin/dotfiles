@@ -1,4 +1,4 @@
-// Permissions for conductor workers (opencode run --auto, one git worktree per task).
+// Permissions for deliver workers (opencode run --auto, one git worktree per task).
 // dispatch.ts passes this file as OPENCODE_CONFIG. The last matching rule wins.
 {
   "$schema": "https://opencode.ai/config.json",
@@ -7,7 +7,7 @@
     { "action": "external_directory", "resource": "*", "effect": "deny" },
     { "action": "subagent", "resource": "*", "effect": "deny" },
     { "action": "question", "resource": "*", "effect": "deny" },
-    // git state belongs to the conductor: workers only edit files
+    // git state belongs to the lead session: workers only edit files
     { "action": "shell", "resource": "git push *", "effect": "deny" },
     { "action": "shell", "resource": "git commit *", "effect": "deny" },
     { "action": "shell", "resource": "git reset *", "effect": "deny" },

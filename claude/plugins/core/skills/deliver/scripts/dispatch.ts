@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 // usage: bun dispatch.ts new <id> | run <id> [free|provider/model] [--timeout secs] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>   (run from the project repo)
 //
-// One task = one git worktree outside the repo, on branch conductor/<id>, plus a folder
-// .conductor/tasks/<id>/ in the repo holding spec.md, feedback.md and the attempt logs.
+// One task = one git worktree outside the repo, on branch deliver/<id>, plus a folder
+// .deliver/tasks/<id>/ in the repo holding spec.md, feedback.md and the attempt logs.
 //   new   create the worktree from HEAD and run the spec's setup command there
 //   run   reset the worktree to the tests commit, let an OpenCode Go model implement spec.md
 //         (+ feedback.md), then check it: no test file touched, proof command passes
@@ -25,7 +25,7 @@ import * as rotation from "./rotation.ts";
 const WORKER_CONFIG = join(import.meta.dir, "../opencode/worker.jsonc");
 const TEST_FILE = /(^|\/)(tests?|__tests__|spec)\/|\.(test|spec)\.[^/]+$|_test\.[^/]+$|(^|\/)test_[^/]+\.py$/;
 const TAIL = 60;
-const RULES_DIR = process.env.CONDUCTOR_RULES_DIR ?? join(homedir(), ".claude/skills/core/skills");
+const RULES_DIR = process.env.DELIVER_RULES_DIR ?? join(homedir(), ".claude/skills/core/skills");
 const RULES: Record<string, string> = {
   style: "lean/style.md", // always included
   ui: "lean-ui/SKILL.md",
@@ -42,11 +42,11 @@ const flag = (name: string) => {
 };
 
 const root = (await $`git rev-parse --show-toplevel`.nothrow().quiet().text()).trim() || die("not inside a git repo");
-const stateDir = join(root, ".conductor");
+const stateDir = join(root, ".deliver");
 const taskDir = (t: string) => join(stateDir, "tasks", t);
-const wtRoot = join(homedir(), ".cache/conductor", `${basename(root)}-${createHash("sha1").update(root).digest("hex").slice(0, 8)}`);
+const wtRoot = join(homedir(), ".cache/deliver", `${basename(root)}-${createHash("sha1").update(root).digest("hex").slice(0, 8)}`);
 const wt = (t: string) => join(wtRoot, t);
-const branch = (t: string) => `conductor/${t}`;
+const branch = (t: string) => `deliver/${t}`;
 const meta = (t: string) => {
   const f = join(taskDir(t), "meta.json");
   return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
@@ -79,7 +79,7 @@ function readSpec(t: string) {
 function rulesText(rules: string[]) {
   return rules.map((r) => {
     const file = join(RULES_DIR, RULES[r]);
-    if (!existsSync(file)) die(`rules file missing: ${file} (set CONDUCTOR_RULES_DIR)`);
+    if (!existsSync(file)) die(`rules file missing: ${file} (set DELIVER_RULES_DIR)`);
     return frontmatter(readFileSync(file, "utf8")).body.trim().replace(/^# /, `## ${r}: `);
   }).join("\n\n");
 }
@@ -111,9 +111,9 @@ function ensureExcluded() {
   const exclude = join((Bun.spawnSync(["git", "rev-parse", "--git-common-dir"], { cwd: root }).stdout.toString().trim()), "info/exclude");
   const abs = exclude.startsWith("/") ? exclude : join(root, exclude);
   const body = existsSync(abs) ? readFileSync(abs, "utf8") : "";
-  if (!body.split("\n").includes(".conductor/")) {
+  if (!body.split("\n").includes(".deliver/")) {
     mkdirSync(join(abs, ".."), { recursive: true });
-    writeFileSync(abs, body + (body.endsWith("\n") || !body ? "" : "\n") + ".conductor/\n");
+    writeFileSync(abs, body + (body.endsWith("\n") || !body ? "" : "\n") + ".deliver/\n");
   }
 }
 
@@ -170,7 +170,7 @@ async function run(t: string, modelArg?: string) {
 
   const started = Date.now();
   const proc = Bun.spawnSync(
-    ["opencode", "run", "--standalone", "--auto", "--archived", "--title", `conductor ${t} #${n}`, "-m", model, prompt],
+    ["opencode", "run", "--standalone", "--auto", "--archived", "--title", `deliver ${t} #${n}`, "-m", model, prompt],
     { cwd: wt(t), env: { ...process.env, OPENCODE_CONFIG: WORKER_CONFIG }, stdout: "pipe", stderr: "pipe", timeout: timeout * 1000 },
   );
   const secs = Math.round((Date.now() - started) / 1000);
@@ -201,7 +201,7 @@ async function verify(t: string, m: any, n: number, who: string, record: (code: 
   if (!changed) record(3, "no change");
   const touched = changed.split("\n").filter((f) => TEST_FILE.test(f));
   if (touched.length) record(2, `touched test files: ${touched.join(", ")}`);
-  await $`git -C ${wt(t)} -c user.name=conductor -c user.email=conductor@localhost commit -qm ${`conductor ${t} attempt ${n} (${who})`}`.nothrow().quiet();
+  await $`git -C ${wt(t)} -c user.name=deliver -c user.email=deliver@localhost commit -qm ${`deliver ${t} attempt ${n} (${who})`}`.nothrow().quiet();
 
   console.log(`changed:\n${(await $`git -C ${wt(t)} diff --stat ${m.testsBase} HEAD`.text()).trimEnd()}\n`);
   const p = sh(proof, wt(t), 600);

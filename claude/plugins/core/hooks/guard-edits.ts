@@ -1,24 +1,24 @@
 #!/usr/bin/env bun
-// PreToolUse guard for conductor mode: the main session may edit plans, specs, docs and config,
-// never code. Active when the main thread runs as the conductor agent (claude --agent conductor)
-// or when .conductor/active exists in the project (/conductor). Subagents (agent_id set) are free.
+// PreToolUse guard for deliver's hands-off mode: the main session may edit plans, specs, docs and
+// config, never code. Active when the main thread runs as the lead agent (claude --agent core:lead)
+// or when .deliver/hands-off exists in the project (/deliver hands-off). Subagents (agent_id set) are free.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 const input = await Bun.stdin.json();
 const { tool_name, tool_input = {}, agent_id, agent_type = "", cwd = process.cwd() } = input;
 
-const conductorMain = /(^|:)conductor$/.test(agent_type);
-const marked = existsSync(join(process.env.CLAUDE_PROJECT_DIR ?? cwd, ".conductor/active"));
-if (agent_id || !(conductorMain || marked)) process.exit(0);
+const leadMain = /(^|:)lead$/.test(agent_type);
+const marked = existsSync(join(process.env.CLAUDE_PROJECT_DIR ?? cwd, ".deliver/hands-off"));
+if (agent_id || !(leadMain || marked)) process.exit(0);
 
-const ALLOWED = /\.(md|mdx|txt|json|jsonc|ya?ml|toml|ini|env\.example|gitignore)$|(^|\/)\.conductor\//i;
+const ALLOWED = /\.(md|mdx|txt|json|jsonc|ya?ml|toml|ini|env\.example|gitignore)$|(^|\/)\.deliver\//i;
 const deny = (why: string) => {
   console.log(JSON.stringify({
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
       permissionDecision: "deny",
-      permissionDecisionReason: `conductor mode: ${why}. Write a spec in .conductor/tasks/<id>/spec.md and dispatch it to a worker, or spawn the conductor:test-writer / conductor:fixer subagent.`,
+      permissionDecisionReason: `hands-off mode: ${why}. Write a spec in .deliver/tasks/<id>/spec.md and dispatch it to a worker, or spawn the core:test-writer / core:fixer subagent.`,
     },
   }));
   process.exit(0);

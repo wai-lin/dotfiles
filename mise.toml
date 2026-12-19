@@ -52,7 +52,7 @@ helix    = "latest"
 yazi     = "latest"  # file picker used by helix (space e)
 mas      = "latest"  # Mac App Store CLI, used by the mas: packages below
 claude   = "latest"  # Claude Code CLI
-opencode = "latest"  # OpenCode CLI: conductor plugin workers (OpenCode Go)
+opencode = "latest"  # OpenCode CLI: deliver workers (OpenCode Go)
 
 # ---------------------------------------------------------------------------
 # Dotfiles (symlinked from this repo)
