@@ -1,0 +1,96 @@
+{
+  "updated": "2026-12-19",
+  "models": [
+    {
+      "model": "opencode-go/subq-savant-1.4-free",
+      "free": true,
+      "price": {
+        "in": 0,
+        "out": 0
+      },
+      "tested": "2026-12-19",
+      "status": "pass",
+      "secs": 48,
+      "visible": "5/5",
+      "hidden": 15
+    },
+    {
+      "model": "opencode-go/beam-contributor",
+      "free": true,
+      "price": {
+        "in": 0,
+        "out": 0
+      },
+      "tested": "2026-12-19",
+      "status": "pass",
+      "secs": 62,
+      "visible": "5/5",
+      "hidden": 15
+    },
+    {
+      "model": "opencode-go/iceman-contributor-free",
+      "free": true,
+      "price": {
+        "in": 0,
+        "out": 0
+      },
+      "tested": "2026-12-19",
+      "status": "pass",
+      "secs": 151,
+      "visible": "5/5",
+      "hidden": 15
+    },
+    {
+      "model": "opencode-go/mimo-v2.6-flash",
+      "free": false,
+      "price": {
+        "in": 0.14,
+        "out": 0.28
+      },
+      "tested": "2026-12-19",
+      "status": "untested",
+      "secs": 2,
+      "visible": "-",
+      "hidden": 0
+    },
+    {
+      "model": "opencode-go/hy4-flash",
+      "free": false,
+      "price": {
+        "in": 0.07,
+        "out": 0.281
+      },
+      "tested": "2026-12-19",
+      "status": "untested",
+      "secs": 2,
+      "visible": "-",
+      "hidden": 0
+    },
+    {
+      "model": "opencode-go/muse-ember-1.1",
+      "free": false,
+      "price": {
+        "in": 0.07,
+        "out": 0.35
+      },
+      "tested": "2026-12-19",
+      "status": "untested",
+      "secs": 2,
+      "visible": "-",
+      "hidden": 0
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "free": false,
+      "price": {
+        "in": 0.15,
+        "out": 0.6
+      },
+      "tested": "2026-12-19",
+      "status": "untested",
+      "secs": 3,
+      "visible": "-",
+      "hidden": 0
+    }
+  ]
+}

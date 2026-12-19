@@ -2,6 +2,7 @@
 name: test-writer
 description: Writes the tests that are the contract for one conductor task, in that task's worktree, and commits them. Spawned by the conductor with the spec and worktree path.
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// usage: bun dispatch.ts new <id> | run <id> [mimo|deepseek|free|provider/model] [--timeout secs] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>   (run from the project repo)
+// usage: bun dispatch.ts new <id> | run <id> [free|provider/model] [--timeout secs] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>   (run from the project repo)
 //
 // One task = one git worktree outside the repo, on branch conductor/<id>, plus a folder
 // .conductor/tasks/<id>/ in the repo holding spec.md, feedback.md and the attempt logs.
@@ -20,13 +20,8 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { homedir } from "node:os";
+import * as rotation from "./rotation.ts";
 
-const MODELS: Record<string, string> = {
-  deepseek: process.env.CONDUCTOR_DEEPSEEK ?? "opencode-go/deepseek-v4.1-flash",
-  mimo: process.env.CONDUCTOR_MIMO ?? "opencode-go/mimo-v2.6-flash",
-  // $0 on OpenCode Go: the last try, and the fallback once the Go quota is used up
-  free: process.env.CONDUCTOR_FREE ?? "opencode-go/beam-contributor",
-};
 const WORKER_CONFIG = join(import.meta.dir, "../opencode/worker.jsonc");
 const TEST_FILE = /(^|\/)(tests?|__tests__|spec)\/|\.(test|spec)\.[^/]+$|_test\.[^/]+$|(^|\/)test_[^/]+\.py$/;
 const TAIL = 60;
@@ -149,12 +144,16 @@ function classify(log: string, exitCode: number | null, timedOut: boolean) {
   return exitCode === 0 ? 0 : -1;
 }
 
-async function run(t: string, modelArg = "mimo") {
-  const model = MODELS[modelArg] ?? (modelArg?.includes("/") ? modelArg : die(`model: mimo, deepseek, free or provider/model`));
+async function run(t: string, modelArg?: string) {
+  if (modelArg && modelArg !== "free" && !modelArg.includes("/")) die("model: free, provider/model, or none for the next in rotation.json");
   const timeout = Number(flag("--timeout") ?? 600);
   readSpec(t);
   if (!existsSync(wt(t))) die(`no worktree for ${t}: run new first`);
   if (!Bun.which("opencode")) die("opencode not on PATH (mise install opencode)", 13);
+  // the round robin, skipping models this task already tried
+  const tried = (meta(t).attempts ?? []).map((a: { model: string }) => a.model);
+  const model = modelArg?.includes("/") ? modelArg
+    : rotation.next({ free: modelArg === "free", avoid: tried }) ?? die("every rotation model is blocked (quota): bun rotation.ts show", 10);
 
   const m = meta(t);
   const dirty = (await $`git -C ${wt(t)} status --porcelain`.text()).trim();
@@ -187,6 +186,7 @@ async function run(t: string, modelArg = "mimo") {
   };
 
   const workerCode = classify(log, proc.exitCode, proc.signalCode === "SIGTERM" || secs >= timeout);
+  if (workerCode === 10) rotation.quota(model);
   if (workerCode > 0) record(workerCode, ["", "", "", "", "", "", "", "", "", "", "quota", "auth", "timeout", "", "model unavailable"][workerCode]);
   console.log(`worker said:\n${tail(proc.stdout.toString(), 8)}\n`);
 
@@ -254,7 +254,7 @@ function status(t?: string) {
   }
 }
 
-if (cmd !== "status" && !id) die("usage: bun dispatch.ts new <id> | run <id> [mimo|deepseek|free] [--timeout s] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>");
+if (cmd !== "status" && !id) die("usage: bun dispatch.ts new <id> | run <id> [free|provider/model] [--timeout s] | accept <id> <who> | prompt <id> | status [id] | land <id> | drop <id>");
 if (id && !/^[a-z0-9][a-z0-9-]*$/.test(id)) die("task id: lowercase, digits, dashes");
 switch (cmd) {
   case "new": await newTask(id); break;

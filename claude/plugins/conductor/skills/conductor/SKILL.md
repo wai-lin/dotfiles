@@ -23,7 +23,7 @@ You keep using the user's core skills; only the hands-on coding moves to workers
 | A task fails twice for a reason you can't see | read `core/lean-dev/debug.md` before writing feedback |
 | Every task landed | the review in `core/review/SKILL.md` on the uncommitted diff (step 7) |
 | The user asks to commit | **core:commit** |
-| Context is filling up or the run spans sessions | a handoff as `core/handoff/SKILL.md` says, including `D status` and the open task ids |
+| Context is filling up or the run spans sessions | a handoff to `.claude/handoff.md` as `core/handoff/SKILL.md` says, including `D status` and the open task ids; the user then runs `/clear` and `/handover` |
 | You or a worker kept making the same mistake | save it with `lesson.ts`, as usual |
 
 review, deliver and handoff are user-only skills: read their files and follow them; the Skill tool can't load them.
@@ -82,19 +82,12 @@ rules: ui
 
 1. `D new <id>` creates the worktree (outside the repo) and runs `setup`. Move the task's card to `doing`.
 2. If the proof is a test, spawn the `conductor:test-writer` subagent (Haiku by default) with the spec and the worktree path. It follows core:lean-dev's testing guide. It writes the tests there and commits them.
-3. Review the tests against the spec: do they pin the goal and the edge cases, and do they fail now for the right reason? If not, send Haiku your notes for **one** revision. Still wrong → spawn `conductor:test-writer` again with `model: sonnet` to redesign them.
+3. Review the tests against the spec: do they pin the goal and the edge cases, and do they fail now for the right reason? If not, send Haiku your notes for **one** revision. Still wrong → spawn `conductor:test-writer` again with `model: sonnet` and `effort: high` to redesign them.
 4. Tests are the contract: any attempt that touches a test file fails automatically.
 
 ## 4. Dispatch and verify
 
-Attempts, in order:
-
-| # | model | spec |
-|---|---|---|
-| 1 | `D run <id>` (mimo, the default) | as written |
-| 2 | `D run <id> deepseek` | + feedback |
-| 3 | `D run <id> mimo` | sharpened + feedback |
-| 4 | `D run <id> free` (beam-contributor, $0) | + feedback |
+Attempts: up to 4 `D run <id>`, each with + feedback, and sharpen the spec before attempt 3. With no model, `run` takes the next model from the round robin in `rotation.json` (free Go models first, then the cheap flash ones), skipping models this task already tried, so the work spreads over several rate limits. `D run <id> free` takes only $0 models; `D run <id> <provider/model>` forces one. `bun <this skill's base directory>/../../scripts/rotation.ts show` prints the list and what is blocked.
 
 `run` resets the worktree to the test commit, runs the worker (10 min timeout, `--timeout` to change), rejects test-file changes, commits the attempt, runs the proof, and prints the diff stat and proof output. Exit codes: 0 passed, 1 proof failed, 2 touched tests, 3 no change, 10 quota, 11 auth, 12 timeout, 13 opencode missing, 14 model unavailable.
 
@@ -109,12 +102,12 @@ Always start `D run` as a background command (Bash `run_in_background`): a worke
 ## 5. Escalate
 
 After 4 failed attempts, pick by the kind of failure:
-- **mechanical** (wrong API, a config detail, a test detail the worker kept missing) → `conductor:fixer` with the default Haiku;
-- **design or reasoning** (wrong approach, tricky logic, unclear structure) → `conductor:fixer` with `model: sonnet`.
+- **mechanical** (wrong API, a config detail, a test detail the worker kept missing) → `conductor:fixer` with the default Haiku, effort medium;
+- **design or reasoning** (wrong approach, tricky logic, unclear structure) → `conductor:fixer` with `model: sonnet` and `effort: high`. Never Opus.
 
 Give it the worktree path, `D prompt <id>` (spec, feedback and the coding rules in one) and the last proof output. Each gets **one** try; then run `D accept <id> fixer-haiku` (or `fixer-sonnet`): it commits the fixer's work, rejects test-file changes and runs the proof. Read the diff as in step 4. If it still fails, stop and ask the user, with what was tried and your diagnosis.
 
-Exit 10 (quota): the Go 5-hour window is used up, so switch to `free`: rerun that attempt with `D run <id> free` (it doesn't count as a try), and use `free` for every later attempt and task in this run. Exit 10 from `free` too: stop. Tell the user which tasks are done and which are left, that Go's 5-hour window resets on its own, and how to resume (`D status`, then continue from the first open task). Never switch to Claude models to finish without asking. Exit 11 or 13: tell the user to sign in (`opencode auth login`, OpenCode Go) or install (`mise install opencode`). Exit 14: the model id changed; check `opencode models` and set `CONDUCTOR_DEEPSEEK` / `CONDUCTOR_MIMO` / `CONDUCTOR_FREE`.
+Exit 10 (quota): `run` already recorded it (a paid model blocks every paid model for 5 hours, a free one only itself for 15 minutes), so rerun the same attempt with `D run <id>`; it doesn't count as a try. Exit 10 with "every rotation model is blocked": stop. Tell the user which tasks are done and which are left, that the limits reset on their own, and how to resume (`D status`, then continue from the first open task). Never switch to Claude models to finish without asking. Exit 11 or 13: tell the user to sign in (`opencode auth login`, OpenCode Go) or install (`mise install opencode`). Exit 14: a model in the list was renamed or removed. Tell the user to refresh the list with `bun <this skill's base directory>/../../scripts/bench.ts --write` (it tests every free or cheap Go model on a small task and rewrites `rotation.json`; `--list` shows the candidates without running anything).
 
 ## 6. Land
 

@@ -1,6 +1,6 @@
 {
   "name": "conductor",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Planner-only mode: Claude plans, specs and verifies; OpenCode Go models write the code in worktrees; Haiku and Sonnet subagents write tests and handle escalations.",
   "author": {
     "name": "Wai Lin"

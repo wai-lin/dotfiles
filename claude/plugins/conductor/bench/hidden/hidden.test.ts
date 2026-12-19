@@ -1,0 +1,17 @@
+import { expect, test } from "bun:test";
+import { mergeIntervals, parseDuration } from "../src/lib";
+test("unsorted", () => expect(mergeIntervals([[8,10],[1,3],[2,6]])).toEqual([[1,6],[8,10]]));
+test("reversed pair", () => expect(mergeIntervals([[5,1],[6,7]])).toEqual([[1,5],[6,7]]));
+test("empty", () => expect(mergeIntervals([])).toEqual([]));
+test("contained", () => expect(mergeIntervals([[1,10],[2,3]])).toEqual([[1,10]]));
+test("no mutate", () => { const a:[number,number][]=[[3,4],[1,2]]; mergeIntervals(a); expect(a).toEqual([[3,4],[1,2]]); });
+test("decimal", () => expect(parseDuration("1.5h")).toBe(5400000));
+test("spaces", () => expect(parseDuration("1h 30m")).toBe(5400000));
+test("days+ms", () => expect(parseDuration("2d4h1s5ms")).toBe(2*864e5+4*36e5+1000+5));
+test("m vs ms", () => expect(parseDuration("1m1ms")).toBe(60001));
+test("blank", () => expect(() => parseDuration("  ")).toThrow());
+test("no unit", () => expect(() => parseDuration("10")).toThrow());
+test("repeat", () => expect(() => parseDuration("1h1h")).toThrow());
+test("order", () => expect(() => parseDuration("30m1h")).toThrow());
+test("negative", () => expect(() => parseDuration("-1h")).toThrow());
+test("trailing junk", () => expect(() => parseDuration("1h x")).toThrow());

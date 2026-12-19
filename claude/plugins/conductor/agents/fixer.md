@@ -1,7 +1,8 @@
 ---
 name: fixer
-description: Escalation implementer for a conductor task that cheap workers failed four times. Spawned by the conductor with the worktree, spec, feedback and last proof output; Haiku for mechanical failures, Sonnet (per-call model) for design failures.
+description: Escalation implementer for a conductor task that cheap workers failed four times. Spawned by the conductor with the worktree, spec, feedback and last proof output; Haiku medium for mechanical failures, Sonnet high (per-call model and effort) for design failures.
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
