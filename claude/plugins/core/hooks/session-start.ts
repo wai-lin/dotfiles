@@ -39,6 +39,12 @@ if (gitRoot && existsSync(join(gitRoot, "docs/board"))) {
   board = `\n\n## Work board\nThis repo tracks its work as cards in docs/board/. Follow the core:board skill: keep the cards current as you plan, start, block and finish work, and answer status questions from \`bun ${shown}/board.ts status\`. Current board:\n${out.slice(0, 30).join("\n")}${out.length > 30 ? "\n…" : ""}`;
 }
 
+// A handoff left by /handoff (core:handoff) before /clear: point to /handover.
+const handoffFile = join(gitRoot || cwd, ".claude/handoff.md");
+const handoff = existsSync(handoffFile)
+  ? `\n\n## Handoff waiting\nA previous session left ${handoffFile}. If the user's first message isn't about something else, tell them in one line and suggest /core:handover (it reads the file and deletes it). Don't read it yourself before they agree.`
+  : "";
+
 const context = `## Tool-call batching
 Fewer round trips: don't make one call, read it, think, then make the next when the next step doesn't depend on judging the result.
 - Independent calls (reads, searches, status checks): send them together in one message as parallel tool calls.
@@ -63,6 +69,6 @@ When the LSP tool is available and a language server covers the file, use it for
 Use grep/glob when there is no LSP tool or server for the language, or the target isn't a code symbol: string literals, comments, docs, config keys, file names, or text in generated/untyped code that LSP can't see.
 
 ## Lessons from past mistakes
-When you did something the wrong way and then found the right way (wrong command, flag, API, file or approach, or the user corrected you), and a future session could repeat it, save one line right away: \`bun ${shown}/lesson.ts add "<when X, do Y, not Z>"\` (-g if it applies to every project). Skip typos, flaky errors and things the repo already documents. If a lesson below already covers it, sharpen that one with \`lesson.ts replace [-g] <n> "<lesson>"\` instead of adding another. Each scope holds at most ${LESSON_CAP}; when it's full, \`add\` says how to make room. Follow the lessons below; if one turns out wrong or stale, remove it with \`lesson.ts rm [-g] <n>\`. The numbers below are from when this session started; another session may have changed them since, so run \`lesson.ts list\` right before a replace or rm.${lessons || "\n(none saved yet)"}${board}`;
+When you did something the wrong way and then found the right way (wrong command, flag, API, file or approach, or the user corrected you), and a future session could repeat it, save one line right away: \`bun ${shown}/lesson.ts add "<when X, do Y, not Z>"\` (-g if it applies to every project). Skip typos, flaky errors and things the repo already documents. If a lesson below already covers it, sharpen that one with \`lesson.ts replace [-g] <n> "<lesson>"\` instead of adding another. Each scope holds at most ${LESSON_CAP}; when it's full, \`add\` says how to make room. Follow the lessons below; if one turns out wrong or stale, remove it with \`lesson.ts rm [-g] <n>\`. The numbers below are from when this session started; another session may have changed them since, so run \`lesson.ts list\` right before a replace or rm.${lessons || "\n(none saved yet)"}${board}${handoff}`;
 
 process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: context } }));

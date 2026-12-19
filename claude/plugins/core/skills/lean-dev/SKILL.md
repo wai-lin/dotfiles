@@ -25,7 +25,7 @@ Something broken or failing for an unclear reason → stop the loop and read [de
 - **Two strikes.** When two fixes resting on one assumption have both failed, write that assumption down and test it directly before a third fix.
 - **Don't block on reversible work.** Pick the sensible default, say which in one line, and keep going. Ask only for decisions that are hard to undo or are the user's to make.
 - **Repeated mistakes become structure.** When the same correction comes up twice, encode it (a type, a lint, a test, a script) or save it with `lesson.ts`.
-- **Long work.** When context is filling up or the work spans sessions, write a handoff as [handoff](../handoff/SKILL.md) says rather than pressing on with a stale context.
+- **Long work.** When context is filling up or the work spans sessions, write a handoff as [handoff](../handoff/SKILL.md) says (then `/clear` and `/handover`) rather than pressing on with a stale context.
 
 ## Done
 

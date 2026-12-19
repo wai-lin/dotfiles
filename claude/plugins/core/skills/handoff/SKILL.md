@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Write the current conversation into a handoff document a fresh session can pick up, and optionally start that session. Use when the user says "handoff", "hand this off", "write a handoff", "continue in a new session", or invokes /handoff.
+description: Write the current conversation into .claude/handoff.md so a fresh session (after /clear) can pick it up with /handover. Use when the user says "handoff", "hand this off", "write a handoff", "continue in a new session", or invokes /handoff.
 argument-hint: "What the next session will focus on"
 disable-model-invocation: true
 ---
@@ -11,7 +11,7 @@ Write a handoff so a fresh agent, with none of this conversation, can carry on w
 
 ## Where
 
-Save it outside the repo: the session scratchpad if there is one, else `$TMPDIR` (or `/tmp`), as `handoff-<short-slug>.md`. Give the user its full absolute path.
+Save it as `.claude/handoff.md` at the repo root (the current directory outside a repo), replacing any older one. It stays out of git through the global gitignore; never commit it. One handoff per repo: the next session reads it with [handover](../handover/SKILL.md) and deletes it.
 
 ## What goes in
 
@@ -33,9 +33,9 @@ Redact secrets and personal data: API keys, tokens, passwords, emails, anything 
 
 ## Starting the next session
 
-Only if the user asks for it to start now:
+Usually: end by telling the user to run `/clear` and then `/handover`. On a fresh session the start-up hook also points to the file.
 
-- In the Claude desktop app, use the session tools (start a new session with the doc as its brief).
-- In a terminal: `claude --bg --name "<short descriptive name>" -- "$(cat <handoff file>)"`. Reading the file keeps the shell from expanding backticks or `$` in it. It starts in the current directory; `claude agents` lists it.
+Only if the user asks for a separate session to start now:
 
-Otherwise, end with the path and a one-line command to start from it.
+- In the Claude desktop app, use the session tools (start a new session in this folder whose brief is "Run /core:handover").
+- In a terminal: `claude --bg --name "<short descriptive name>" -- "/core:handover"`. It starts in the current directory; `claude agents` lists it.
