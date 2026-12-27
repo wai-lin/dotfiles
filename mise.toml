@@ -34,7 +34,7 @@ pnpm   = "latest"
 bun    = "latest"
 python = "latest"
 uv     = "latest"
-go     = "latest"
+go     = { version = "latest", postinstall = "mise install -f go:golang.org/x/tools/gopls@latest" }  # rebuild gopls with each new Go
 rust   = "stable"   # rustup-managed; includes cargo, clippy, rustfmt
 java   = "zulu-17"  # JDK 17 for React Native Android builds
 
@@ -53,6 +53,7 @@ yazi     = "latest"  # file picker used by helix (space e)
 mas      = "latest"  # Mac App Store CLI, used by the mas: packages below
 claude   = "latest"  # Claude Code CLI
 opencode = "latest"  # OpenCode CLI: deliver workers (OpenCode Go)
+"go:golang.org/x/tools/gopls" = "latest"  # Go language server for VS Code
 
 # ---------------------------------------------------------------------------
 # Dotfiles (symlinked from this repo)
